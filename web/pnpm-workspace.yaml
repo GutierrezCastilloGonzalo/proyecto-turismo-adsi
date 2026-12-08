@@ -1,0 +1,5 @@
+allowBuilds:
+  sharp: false
+  unrs-resolver: false
+overrides:
+  prosemirror-changeset: 2.4.2

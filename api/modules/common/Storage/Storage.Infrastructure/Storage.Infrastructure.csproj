@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Storage.Infrastructure</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- StorageService es internal: los tests verifican que el camino real de subida valide el
+         contenido antes de tocar la red, no sólo que el helper de dominio funcione. -->
+    <InternalsVisibleTo Include="Storage.UnitTests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Storage.Abstractions\Storage.Abstractions.csproj" />
+    <!-- El interceptor encola en el outbox de Setup (OutboxMessage, en Setup.Domain).
+         Un módulo común puede referenciar Setup; Setup no referencia a nadie, no hay ciclo. -->
+    <ProjectReference Include="..\..\Setup\Setup.Domain\Setup.Domain.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="AWSSDK.S3" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Options.DataAnnotations" />
+  </ItemGroup>
+</Project>

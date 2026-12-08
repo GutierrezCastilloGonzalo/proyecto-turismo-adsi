@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Operations.Infrastructure</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Operations.Domain\Operations.Domain.csproj" />
+    <ProjectReference Include="..\Operations.Application\Operations.Application.csproj" />
+    <ProjectReference Include="..\..\Catalog\Catalog.Domain\Catalog.Domain.csproj" />
+    <ProjectReference Include="..\..\Suppliers\Suppliers.Domain\Suppliers.Domain.csproj" />
+    <ProjectReference Include="..\..\..\common\Setup\Setup.Application\Setup.Application.csproj" />
+    <ProjectReference Include="..\..\..\common\Setup\Setup.Infrastructure\Setup.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Passengers\Passengers.Domain\Passengers.Domain.csproj" />
+    <ProjectReference Include="..\..\..\..\libs\Documents\Documents.Infrastructure\Documents.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\..\libs\Documents\Documents.Pdf\Documents.Pdf.csproj" />
+  </ItemGroup>
+</Project>

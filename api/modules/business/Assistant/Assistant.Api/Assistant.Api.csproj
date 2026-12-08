@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Assistant.Api</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Assistant.Application\Assistant.Application.csproj" />
+    <ProjectReference Include="..\Assistant.Domain\Assistant.Domain.csproj" />
+    <ProjectReference Include="..\..\..\common\Auth\Auth.Api\Auth.Api.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Suppliers.Api</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Suppliers.Application\Suppliers.Application.csproj" />
+    <ProjectReference Include="..\Suppliers.Domain\Suppliers.Domain.csproj" />
+    <ProjectReference Include="..\..\..\common\Auth\Auth.Api\Auth.Api.csproj" />
+  </ItemGroup>
+</Project>

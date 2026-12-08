@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Correspondence.Domain</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\common\Setup\Setup.Domain\Setup.Domain.csproj" />
+    <ProjectReference Include="..\..\..\common\Auth\Auth.Domain\Auth.Domain.csproj" />
+    <ProjectReference Include="..\..\..\..\libs\Realtime\Realtime.Abstractions\Realtime.Abstractions.csproj" />
+  </ItemGroup>
+</Project>

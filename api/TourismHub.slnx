@@ -1,0 +1,158 @@
+<Solution>
+  <Folder Name="/libs/">
+    <Folder Name="/libs/Email/">
+      <Project Path="libs/Email/Email.Abstractions/Email.Abstractions.csproj" />
+      <Project Path="libs/Email/Email.Infrastructure/Email.Infrastructure.csproj" />
+    </Folder>
+    <Folder Name="/libs/Documents/">
+      <Project Path="libs/Documents/Documents.Abstractions/Documents.Abstractions.csproj" />
+      <Project Path="libs/Documents/Documents.Infrastructure/Documents.Infrastructure.csproj" />
+      <Project Path="libs/Documents/Documents.Pdf/Documents.Pdf.csproj" />
+      <Project Path="libs/Documents/Documents.Spreadsheet/Documents.Spreadsheet.csproj" />
+      <Project Path="libs/Documents/Documents.Csv/Documents.Csv.csproj" />
+    </Folder>
+    <Folder Name="/libs/Messaging/">
+      <Project Path="libs/Messaging/Messaging.Abstractions/Messaging.Abstractions.csproj" />
+      <Project Path="libs/Messaging/Messaging.Application/Messaging.Application.csproj" />
+      <Project Path="libs/Messaging/Messaging.Infrastructure/Messaging.Infrastructure.csproj" />
+    </Folder>
+    <Folder Name="/libs/IdentityLookup/">
+      <Project Path="libs/IdentityLookup/IdentityLookup.Domain/IdentityLookup.Domain.csproj" />
+      <Project Path="libs/IdentityLookup/IdentityLookup.Application/IdentityLookup.Application.csproj" />
+      <Project Path="libs/IdentityLookup/IdentityLookup.Infrastructure/IdentityLookup.Infrastructure.csproj" />
+      <Project Path="libs/IdentityLookup/IdentityLookup.Presentation/IdentityLookup.Presentation.csproj" />
+    </Folder>
+    <Folder Name="/libs/Realtime/">
+      <Project Path="libs/Realtime/Realtime.Abstractions/Realtime.Abstractions.csproj" />
+      <Project Path="libs/Realtime/Realtime.Infrastructure/Realtime.Infrastructure.csproj" />
+    </Folder>
+    <Folder Name="/libs/RichContent/">
+      <Project Path="libs/RichContent/RichContent.csproj" />
+    </Folder>
+  </Folder>
+  <Folder Name="/modules/">
+    <Folder Name="/modules/common/">
+      <Folder Name="/modules/common/Setup/">
+        <Project Path="modules/common/Setup/Setup.Domain/Setup.Domain.csproj" />
+        <Project Path="modules/common/Setup/Setup.Application/Setup.Application.csproj" />
+        <Project Path="modules/common/Setup/Setup.Infrastructure/Setup.Infrastructure.csproj" />
+      </Folder>
+      <Folder Name="/modules/common/Storage/">
+        <Project Path="modules/common/Storage/Storage.Domain/Storage.Domain.csproj" />
+        <Project Path="modules/common/Storage/Storage.Abstractions/Storage.Abstractions.csproj" />
+        <Project Path="modules/common/Storage/Storage.Application/Storage.Application.csproj" />
+        <Project Path="modules/common/Storage/Storage.Infrastructure/Storage.Infrastructure.csproj" />
+        <Project Path="modules/common/Storage/Storage.Presentation/Storage.Presentation.csproj" />
+      </Folder>
+      <Folder Name="/modules/common/Auth/">
+        <Project Path="modules/common/Auth/Auth.Domain/Auth.Domain.csproj" />
+        <Project Path="modules/common/Auth/Auth.Application/Auth.Application.csproj" />
+        <Project Path="modules/common/Auth/Auth.Infrastructure/Auth.Infrastructure.csproj" />
+        <Project Path="modules/common/Auth/Auth.Api/Auth.Api.csproj" />
+      </Folder>
+      <Folder Name="/modules/common/EmailDelivery/">
+        <Project Path="modules/common/EmailDelivery/EmailDelivery.Domain/EmailDelivery.Domain.csproj" />
+        <Project Path="modules/common/EmailDelivery/EmailDelivery.Application/EmailDelivery.Application.csproj" />
+        <Project Path="modules/common/EmailDelivery/EmailDelivery.Infrastructure/EmailDelivery.Infrastructure.csproj" />
+        <Project Path="modules/common/EmailDelivery/EmailDelivery.Api/EmailDelivery.Api.csproj" />
+      </Folder>
+      <Folder Name="/modules/common/Notifications/">
+        <Project Path="modules/common/Notifications/Notifications.Domain/Notifications.Domain.csproj" />
+        <Project Path="modules/common/Notifications/Notifications.Application/Notifications.Application.csproj" />
+        <Project Path="modules/common/Notifications/Notifications.Infrastructure/Notifications.Infrastructure.csproj" />
+        <Project Path="modules/common/Notifications/Notifications.Api/Notifications.Api.csproj" />
+      </Folder>
+      <Folder Name="/modules/common/I18n/">
+        <Project Path="modules/common/I18n/I18n.Domain/I18n.Domain.csproj" />
+        <Project Path="modules/common/I18n/I18n.Application/I18n.Application.csproj" />
+        <Project Path="modules/common/I18n/I18n.Infrastructure/I18n.Infrastructure.csproj" />
+        <Project Path="modules/common/I18n/I18n.Api/I18n.Api.csproj" />
+      </Folder>
+      <Folder Name="/modules/common/People/">
+        <Project Path="modules/common/People/People.Domain/People.Domain.csproj" />
+        <Project Path="modules/common/People/People.Application/People.Application.csproj" />
+        <Project Path="modules/common/People/People.Infrastructure/People.Infrastructure.csproj" />
+      </Folder>
+    </Folder>
+    <Folder Name="/modules/business/">
+      <Folder Name="/modules/business/Catalog/">
+        <Project Path="modules/business/Catalog/Catalog.Domain/Catalog.Domain.csproj" />
+        <Project Path="modules/business/Catalog/Catalog.Application/Catalog.Application.csproj" />
+        <Project Path="modules/business/Catalog/Catalog.Infrastructure/Catalog.Infrastructure.csproj" />
+        <Project Path="modules/business/Catalog/Catalog.Api/Catalog.Api.csproj" />
+      </Folder>
+      <Folder Name="/modules/business/Suppliers/">
+        <Project Path="modules/business/Suppliers/Suppliers.Domain/Suppliers.Domain.csproj" />
+        <Project Path="modules/business/Suppliers/Suppliers.Application/Suppliers.Application.csproj" />
+        <Project Path="modules/business/Suppliers/Suppliers.Infrastructure/Suppliers.Infrastructure.csproj" />
+        <Project Path="modules/business/Suppliers/Suppliers.Api/Suppliers.Api.csproj" />
+      </Folder>
+      <Folder Name="/modules/business/Pricing/">
+        <Project Path="modules/business/Pricing/Pricing.Domain/Pricing.Domain.csproj" />
+        <Project Path="modules/business/Pricing/Pricing.Application/Pricing.Application.csproj" />
+        <Project Path="modules/business/Pricing/Pricing.Infrastructure/Pricing.Infrastructure.csproj" />
+        <Project Path="modules/business/Pricing/Pricing.Api/Pricing.Api.csproj" />
+      </Folder>
+      <Folder Name="/modules/business/Sales/">
+        <Project Path="modules/business/Sales/Sales.Domain/Sales.Domain.csproj" />
+        <Project Path="modules/business/Sales/Sales.Application/Sales.Application.csproj" />
+        <Project Path="modules/business/Sales/Sales.Infrastructure/Sales.Infrastructure.csproj" />
+        <Project Path="modules/business/Sales/Sales.Api/Sales.Api.csproj" />
+      </Folder>
+      <Folder Name="/modules/business/Assistant/">
+        <Project Path="modules/business/Assistant/Assistant.Domain/Assistant.Domain.csproj" />
+        <Project Path="modules/business/Assistant/Assistant.Application/Assistant.Application.csproj" />
+        <Project Path="modules/business/Assistant/Assistant.Infrastructure/Assistant.Infrastructure.csproj" />
+        <Project Path="modules/business/Assistant/Assistant.Api/Assistant.Api.csproj" />
+      </Folder>
+      <Folder Name="/modules/business/Passengers/">
+        <Project Path="modules/business/Passengers/Passengers.Domain/Passengers.Domain.csproj" />
+        <Project Path="modules/business/Passengers/Passengers.Application/Passengers.Application.csproj" />
+        <Project Path="modules/business/Passengers/Passengers.Infrastructure/Passengers.Infrastructure.csproj" />
+        <Project Path="modules/business/Passengers/Passengers.Api/Passengers.Api.csproj" />
+      </Folder>
+      <Folder Name="/modules/business/Billing/">
+        <Project Path="modules/business/Billing/Billing.Domain/Billing.Domain.csproj" />
+        <Project Path="modules/business/Billing/Billing.Application/Billing.Application.csproj" />
+        <Project Path="modules/business/Billing/Billing.Infrastructure/Billing.Infrastructure.csproj" />
+        <Project Path="modules/business/Billing/Billing.Api/Billing.Api.csproj" />
+      </Folder>
+      <Folder Name="/modules/business/Operations/">
+        <Project Path="modules/business/Operations/Operations.Domain/Operations.Domain.csproj" />
+        <Project Path="modules/business/Operations/Operations.Application/Operations.Application.csproj" />
+        <Project Path="modules/business/Operations/Operations.Infrastructure/Operations.Infrastructure.csproj" />
+        <Project Path="modules/business/Operations/Operations.Api/Operations.Api.csproj" />
+      </Folder>
+      <Folder Name="/modules/business/Correspondence/">
+        <Project Path="modules/business/Correspondence/Correspondence.Domain/Correspondence.Domain.csproj" />
+        <Project Path="modules/business/Correspondence/Correspondence.Application/Correspondence.Application.csproj" />
+        <Project Path="modules/business/Correspondence/Correspondence.Infrastructure/Correspondence.Infrastructure.csproj" />
+        <Project Path="modules/business/Correspondence/Correspondence.Api/Correspondence.Api.csproj" />
+      </Folder>
+      <Folder Name="/modules/business/Purchases/">
+        <Project Path="modules/business/Purchases/Purchases.Domain/Purchases.Domain.csproj" />
+        <Project Path="modules/business/Purchases/Purchases.Application/Purchases.Application.csproj" />
+        <Project Path="modules/business/Purchases/Purchases.Infrastructure/Purchases.Infrastructure.csproj" />
+        <Project Path="modules/business/Purchases/Purchases.Api/Purchases.Api.csproj" />
+      </Folder>
+    </Folder>
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Catalog.UnitTests/Catalog.UnitTests.csproj" />
+    <Project Path="tests/Assistant.UnitTests/Assistant.UnitTests.csproj" />
+    <Project Path="tests/Catalog.IntegrationTests/Catalog.IntegrationTests.csproj" />
+    <Project Path="tests/I18n.UnitTests/I18n.UnitTests.csproj" />
+    <Project Path="tests/I18n.IntegrationTests/I18n.IntegrationTests.csproj" />
+    <Project Path="tests/Pricing.UnitTests/Pricing.UnitTests.csproj" />
+    <Project Path="tests/Sales.UnitTests/Sales.UnitTests.csproj" />
+    <Project Path="tests/Billing.UnitTests/Billing.UnitTests.csproj" />
+    <Project Path="tests/Billing.IntegrationTests/Billing.IntegrationTests.csproj" />
+    <Project Path="tests/Purchases.UnitTests/Purchases.UnitTests.csproj" />
+    <Project Path="tests/Purchases.IntegrationTests/Purchases.IntegrationTests.csproj" />
+    <Project Path="tests/Passengers.UnitTests/Passengers.UnitTests.csproj" />
+    <Project Path="tests/Passengers.IntegrationTests/Passengers.IntegrationTests.csproj" />
+    <Project Path="tests/Storage.UnitTests/Storage.UnitTests.csproj" />
+    <Project Path="tests/Suppliers.UnitTests/Suppliers.UnitTests.csproj" />
+    <Project Path="tests/Auth.UnitTests/Auth.UnitTests.csproj" />
+  </Folder>
+</Solution>

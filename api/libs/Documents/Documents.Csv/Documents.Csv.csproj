@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Documents.Csv</RootNamespace>
+    <Description>Salida CSV (RFC 4180) sin dependencias externas.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Documents.Abstractions\Documents.Abstractions.csproj" />
+    <ProjectReference Include="..\Documents.Infrastructure\Documents.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+  </ItemGroup>
+</Project>

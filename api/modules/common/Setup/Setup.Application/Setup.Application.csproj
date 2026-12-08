@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Setup.Application</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="FluentValidation" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+    <PackageReference Include="MediatR" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <!-- DependencyContext: ApplicationAssemblies descubre las assemblies de la app
+         incluso antes de que el AppDomain las cargue. -->
+    <PackageReference Include="Microsoft.Extensions.DependencyModel" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Setup.Domain\Setup.Domain.csproj" />
+  </ItemGroup>
+</Project>

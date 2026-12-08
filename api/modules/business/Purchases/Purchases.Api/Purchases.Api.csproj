@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Purchases.Api</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Purchases.Application\Purchases.Application.csproj" />
+    <ProjectReference Include="..\Purchases.Domain\Purchases.Domain.csproj" />
+    <ProjectReference Include="..\..\..\common\Auth\Auth.Api\Auth.Api.csproj" />
+    <ProjectReference Include="..\..\..\common\Storage\Storage.Presentation\Storage.Presentation.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,9 @@
+namespace IdentityLookup.Domain.Exceptions;
+
+public class NotFoundException(string message, string? title = null) : Exception(message)
+{
+    public string? Title { get; } = title;
+
+    public static NotFoundException For<T>(Guid id) =>
+        new($"{typeof(T).Name} con Id '{id}' no fue encontrado.");
+}

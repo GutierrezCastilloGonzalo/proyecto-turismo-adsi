@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Catalog.Application</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Http" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Catalog.Domain\Catalog.Domain.csproj" />
+    <ProjectReference Include="..\..\Pricing\Pricing.Domain\Pricing.Domain.csproj" />
+    <ProjectReference Include="..\..\Suppliers\Suppliers.Domain\Suppliers.Domain.csproj" />
+    <ProjectReference Include="..\..\..\common\Setup\Setup.Application\Setup.Application.csproj" />
+    <ProjectReference Include="..\..\..\common\I18n\I18n.Application\I18n.Application.csproj" />
+    <ProjectReference Include="..\..\..\common\I18n\I18n.Domain\I18n.Domain.csproj" />
+    <ProjectReference Include="..\..\..\common\Storage\Storage.Abstractions\Storage.Abstractions.csproj" />
+    <ProjectReference Include="..\..\..\common\Storage\Storage.Domain\Storage.Domain.csproj" />
+    <ProjectReference Include="..\..\..\..\libs\Documents\Documents.Abstractions\Documents.Abstractions.csproj" />
+    <ProjectReference Include="..\..\..\..\libs\RichContent\RichContent.csproj" />
+  </ItemGroup>
+</Project>

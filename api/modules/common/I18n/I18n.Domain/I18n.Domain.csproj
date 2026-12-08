@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>I18n.Domain</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Setup\Setup.Domain\Setup.Domain.csproj" />
+    <ProjectReference Include="..\..\Auth\Auth.Domain\Auth.Domain.csproj" />
+  </ItemGroup>
+</Project>

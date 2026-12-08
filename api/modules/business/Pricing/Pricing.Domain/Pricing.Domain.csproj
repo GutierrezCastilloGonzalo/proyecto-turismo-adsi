@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Pricing.Domain</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\common\Setup\Setup.Domain\Setup.Domain.csproj" />
+    <ProjectReference Include="..\..\..\common\Auth\Auth.Domain\Auth.Domain.csproj" />
+    <ProjectReference Include="..\..\Catalog\Catalog.Domain\Catalog.Domain.csproj" />
+  </ItemGroup>
+</Project>

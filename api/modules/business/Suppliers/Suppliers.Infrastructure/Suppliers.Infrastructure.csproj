@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Suppliers.Infrastructure</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Suppliers.Domain\Suppliers.Domain.csproj" />
+    <ProjectReference Include="..\Suppliers.Application\Suppliers.Application.csproj" />
+    <ProjectReference Include="..\..\..\common\People\People.Domain\People.Domain.csproj" />
+    <ProjectReference Include="..\..\..\business\Catalog\Catalog.Domain\Catalog.Domain.csproj" />
+    <ProjectReference Include="..\..\..\..\libs\IdentityLookup\IdentityLookup.Application\IdentityLookup.Application.csproj" />
+    <ProjectReference Include="..\..\..\..\libs\IdentityLookup\IdentityLookup.Domain\IdentityLookup.Domain.csproj" />
+    <ProjectReference Include="..\..\..\common\Setup\Setup.Application\Setup.Application.csproj" />
+    <ProjectReference Include="..\..\..\common\Setup\Setup.Infrastructure\Setup.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

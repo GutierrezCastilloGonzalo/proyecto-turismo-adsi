@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>People.Infrastructure</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\People.Domain\People.Domain.csproj" />
+    <ProjectReference Include="..\People.Application\People.Application.csproj" />
+    <ProjectReference Include="..\..\..\common\Setup\Setup.Application\Setup.Application.csproj" />
+    <ProjectReference Include="..\..\..\common\Setup\Setup.Infrastructure\Setup.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

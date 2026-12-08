@@ -1,0 +1,2360 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dependencias del Modelo de Datos — Agencia de Viajes</title>
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --panel: #ffffff;
+      --ink: #20201c;
+      --ink-soft: #6b6a63;
+      --line: #e2ded3;
+      --line-strong: #c9c3b2;
+
+      /* Colores de relación e interactividad */
+      --rel-pre: #b5502e;
+      /* Cadena de Prerrequisitos (hacia atrás) */
+      --rel-post: #2e7d32;
+      /* Cadena de Impacto / Dependientes (hacia adelante) */
+
+      /* Colores para el equipo de desarrollo */
+      --dev-roger: #2e7d32;
+      /* Verde esmeralda */
+      --dev-gonzalo: #0284c7;
+      /* Azul cian */
+      --dev-raul: #7c3aed;
+      /* Púrpura */
+
+      /* Esquemas / Módulos de Base de Datos (8 colores 100% distintos y sin verde) */
+      --auth-50: #eff6ff;
+      --auth-600: #1d4ed8;
+      --auth-800: #1e3a8a;
+      /* Azul Real / Marino */
+      --ctlg-50: #fdf4ff;
+      --ctlg-600: #c026d3;
+      --ctlg-800: #86198f;
+      /* Fucsia / Frambuesa */
+      --pric-50: #fef3c7;
+      --pric-600: #d97706;
+      --pric-800: #92400e;
+      /* Ámbar / Dorado */
+      --supl-50: #fee2e2;
+      --supl-600: #dc2626;
+      --supl-800: #991b1b;
+      /* Rojo carmesí */
+      --sals-50: #f5f3ff;
+      --sals-600: #7c3aed;
+      --sals-800: #5b21b6;
+      /* Púrpura / Violeta */
+      --bill-50: #f0f9ff;
+      --bill-600: #0284c7;
+      --bill-800: #075985;
+      /* Cian / Aqua */
+      --pass-50: #fff7ed;
+      --pass-600: #ea580c;
+      --pass-800: #9a3412;
+      /* Naranja / Coral */
+      --oper-50: #f1f5f9;
+      --oper-600: #475569;
+      --oper-800: #1e293b;
+      /* Pizarra / Grafito */
+      --idlk-50: #ecfdf5;
+      --idlk-600: #0f766e;
+      --idlk-800: #115e59;
+      /* Teal / lookup DNI-RUC */
+      --peop-50: #faf5ff;
+      --peop-600: #6d28d9;
+      --peop-800: #4c1d95;
+      /* Índigo / directorio People */
+      --i18n-50: #fff1f2;
+      --i18n-600: #e11d48;
+      --i18n-800: #9f1239;
+      /* Rosa / traducciones polimórficas */
+      --corr-50: #f4ece4;
+      --corr-600: #8a5a2b;
+      --corr-800: #5c3a17;
+      /* Marrón / buzón de correo del asesor */
+
+      --dim: 0.14;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Iowan Old Style", "Georgia", "Times New Roman", serif;
+    }
+
+    #wrap {
+      width: 100%;
+      padding: 24px clamp(16px, 2.5vw, 36px) 60px;
+    }
+
+    /* Encabezado principal responsive */
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      width: 100%;
+    }
+
+    .top h1 {
+      font-size: clamp(20px, 2.2vw, 28px);
+      font-weight: 400;
+      margin: 0 0 4px;
+      letter-spacing: 0.2px;
+    }
+
+    .top .sub {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .stats {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      display: flex;
+      gap: clamp(14px, 2vw, 26px);
+      font-size: 12px;
+      color: var(--ink-soft);
+      flex-wrap: wrap;
+    }
+
+    .stats b {
+      color: var(--ink);
+      font-size: 16px;
+      display: block;
+      font-weight: 600;
+      font-family: Georgia, serif;
+    }
+
+    .stats .stat-dev-roger b {
+      color: var(--dev-roger);
+    }
+
+    .stats .stat-dev-gonzalo b {
+      color: var(--dev-gonzalo);
+    }
+
+    .stats .stat-dev-raul b {
+      color: var(--dev-raul);
+    }
+
+    /* Barra de herramientas y filtros */
+    .toolbar-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+      width: 100%;
+    }
+
+    .toolbar {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .toolbar .label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--ink-soft);
+      margin-right: 4px;
+      font-weight: 700;
+    }
+
+    .chip {
+      border: 1px solid var(--line-strong);
+      background: var(--panel);
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all .15s ease;
+      user-select: none;
+    }
+
+    .chip:hover {
+      border-color: var(--ink);
+    }
+
+    .chip.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    /* Chips específicos para los desarrolladores */
+    .chip.chip-roger {
+      background: #e8f5e9;
+      border-color: #a5d6a7;
+      color: #1b5e20;
+      font-weight: 600;
+    }
+
+    .chip.chip-roger.active {
+      background: #2e7d32;
+      color: #fff;
+      border-color: #2e7d32;
+    }
+
+    .chip.chip-gonzalo {
+      background: #e0f2fe;
+      border-color: #bae6fd;
+      color: #0369a1;
+      font-weight: 600;
+    }
+
+    .chip.chip-gonzalo.active {
+      background: #0284c7;
+      color: #fff;
+      border-color: #0284c7;
+    }
+
+    .chip.chip-raul {
+      background: #f3e8ff;
+      border-color: #e9d5ff;
+      color: #6b21a8;
+      font-weight: 600;
+    }
+
+    .chip.chip-raul.active {
+      background: #7c3aed;
+      color: #fff;
+      border-color: #7c3aed;
+    }
+
+    .chip .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .chip.reset {
+      font-style: italic;
+    }
+
+    /* Detalle de selección */
+    #detail {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      margin-bottom: 20px;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      min-height: 24px;
+      background: rgba(0, 0, 0, 0.02);
+      padding: 10px 16px;
+      border-radius: 4px;
+      border: 1px dashed var(--line-strong);
+      line-height: 1.5;
+      width: 100%;
+    }
+
+    #detail b {
+      color: var(--ink);
+    }
+
+    #detail .tagpre {
+      color: var(--rel-pre);
+      font-weight: 700;
+    }
+
+    #detail .tagpost {
+      color: var(--rel-post);
+      font-weight: 700;
+    }
+
+    /* Tablero fluido que aprovecha todo el ancho disponible */
+    #boardScroll {
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 24px;
+    }
+
+    #board {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      width: 100%;
+      /* min-width real lo fija updateBoardMinWidth(): baja cuando hay niveles
+         minimizados, para no arrastrar un scroll horizontal que ya no hace falta. */
+      min-width: 1320px;
+      justify-content: space-between;
+      gap: clamp(28px, 3.5vw, 64px);
+      padding: 6px 2px;
+    }
+
+    .col {
+      flex: 1 1 0;
+      min-width: 190px;
+      max-width: 280px;
+      transition: flex-basis .15s ease, min-width .15s ease, max-width .15s ease;
+    }
+
+    .col.collapsed {
+      flex: 0 0 34px;
+      min-width: 34px;
+      max-width: 34px;
+    }
+
+    .colhead {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .col-toggle {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+      font: inherit;
+      color: inherit;
+    }
+
+    .col-toggle .chev {
+      font-size: 10px;
+      color: var(--ink-soft);
+      transition: transform .15s ease;
+    }
+
+    .col.collapsed .col-toggle .chev {
+      transform: rotate(-90deg);
+    }
+
+    .colhead .name {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .colhead .cred {
+      font-size: 11px;
+      color: var(--ink-soft);
+    }
+
+    .col.collapsed .colhead {
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      border-bottom: none;
+      border-right: 1.5px dashed var(--ink);
+      padding-bottom: 0;
+      padding-right: 10px;
+      opacity: .75;
+    }
+
+    .col.collapsed .colhead .cred {
+      display: none;
+    }
+
+    .col.collapsed .col-toggle {
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .col.collapsed .col-toggle .name {
+      writing-mode: vertical-rl;
+      white-space: nowrap;
+    }
+
+    .col.collapsed .col-body {
+      display: none;
+    }
+
+    /* Tarjeta de tabla base */
+    .card {
+      position: relative;
+      background: var(--panel);
+      border: 1px solid var(--line-strong);
+      border-left: 4px solid var(--line-strong);
+      border-radius: 4px;
+      padding: 9px 11px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: opacity .2s ease, box-shadow .15s ease, border-color .15s ease, transform .1s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+      transform: translateY(-1px);
+    }
+
+    /* Resalte para tablas hechas por Roger */
+    .card.is-done-roger {
+      background: linear-gradient(180deg, #f3faf4 0%, #ebf7ed 100%);
+      border-color: #92d398;
+      border-left: 5px solid #2e7d32 !important;
+      box-shadow: 0 2px 5px rgba(46, 125, 50, 0.12);
+    }
+
+    .card.is-done-roger:hover {
+      box-shadow: 0 4px 12px rgba(46, 125, 50, 0.22);
+      border-color: #66bb6a;
+    }
+
+    .card.is-done-roger .name {
+      color: #144a1d;
+    }
+
+    /* Resalte para tablas hechas por Gonzalo */
+    .card.is-done-gonzalo {
+      background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
+      border-color: #7dd3fc;
+      border-left: 5px solid #0284c7 !important;
+      box-shadow: 0 2px 5px rgba(2, 132, 199, 0.12);
+    }
+
+    /* Resalte para tablas hechas por Raul */
+    .card.is-done-raul {
+      background: linear-gradient(180deg, #faf5ff 0%, #f3e8ff 100%);
+      border-color: #d8b4fe;
+      border-left: 5px solid #7c3aed !important;
+      box-shadow: 0 2px 5px rgba(124, 58, 237, 0.12);
+    }
+
+    .card.is-process {
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+      border-left: 5px solid #d97706 !important;
+      box-shadow: 0 2px 5px rgba(217, 119, 6, 0.14);
+    }
+
+    .done-badge.badge-process {
+      background: #d97706;
+      box-shadow: 0 1px 3px rgba(217, 119, 6, 0.35);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .card .card-id {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 10px;
+      color: var(--ink-soft);
+      letter-spacing: 0.3px;
+      font-weight: 700;
+    }
+
+    /* Insignias personalizadas por Dev */
+    .card .done-badge {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 8.5px;
+      font-weight: 800;
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 1.5px 7px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+
+    .badge-roger {
+      background: var(--dev-roger);
+      box-shadow: 0 1px 3px rgba(46, 125, 50, 0.35);
+    }
+
+    .badge-gonzalo {
+      background: var(--dev-gonzalo);
+      box-shadow: 0 1px 3px rgba(2, 132, 199, 0.35);
+    }
+
+    .badge-raul {
+      background: var(--dev-raul);
+      box-shadow: 0 1px 3px rgba(124, 58, 237, 0.35);
+    }
+
+    .card .name {
+      font-size: 13.5px;
+      line-height: 1.25;
+      margin-bottom: 7px;
+      min-height: 28px;
+      font-weight: 600;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .card .meta {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 10px;
+      color: var(--ink-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card .area-tag {
+      font-size: 9px;
+      font-weight: 700;
+      padding: 1.5px 6px;
+      border-radius: 3px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    /* Temas por Esquema (8 identidades de color totalmente diferenciadas) */
+    .card.auth {
+      border-left-color: var(--auth-600);
+    }
+
+    .card.auth .area-tag {
+      background: var(--auth-50);
+      color: var(--auth-800);
+    }
+
+    .card.ctlg {
+      border-left-color: var(--ctlg-600);
+    }
+
+    .card.ctlg .area-tag {
+      background: var(--ctlg-50);
+      color: var(--ctlg-800);
+    }
+
+    .card.pric {
+      border-left-color: var(--pric-600);
+    }
+
+    .card.pric .area-tag {
+      background: var(--pric-50);
+      color: var(--pric-800);
+    }
+
+    .card.supl {
+      border-left-color: var(--supl-600);
+    }
+
+    .card.supl .area-tag {
+      background: var(--supl-50);
+      color: var(--supl-800);
+    }
+
+    .card.sals {
+      border-left-color: var(--sals-600);
+    }
+
+    .card.sals .area-tag {
+      background: var(--sals-50);
+      color: var(--sals-800);
+    }
+
+    .card.bill {
+      border-left-color: var(--bill-600);
+    }
+
+    .card.bill .area-tag {
+      background: var(--bill-50);
+      color: var(--bill-800);
+    }
+
+    .card.pass {
+      border-left-color: var(--pass-600);
+    }
+
+    .card.pass .area-tag {
+      background: var(--pass-50);
+      color: var(--pass-800);
+    }
+
+    .card.oper {
+      border-left-color: var(--oper-600);
+    }
+
+    .card.oper .area-tag {
+      background: var(--oper-50);
+      color: var(--oper-800);
+    }
+
+    .card.idlk {
+      border-left-color: var(--idlk-600);
+    }
+
+    .card.idlk .area-tag {
+      background: var(--idlk-50);
+      color: var(--idlk-800);
+    }
+
+    .card.peop {
+      border-left-color: var(--peop-600);
+    }
+
+    .card.peop .area-tag {
+      background: var(--peop-50);
+      color: var(--peop-800);
+    }
+
+    .card.i18n {
+      border-left-color: var(--i18n-600);
+    }
+
+    .card.i18n .area-tag {
+      background: var(--i18n-50);
+      color: var(--i18n-800);
+    }
+
+    .card.corr {
+      border-left-color: var(--corr-600);
+    }
+
+    .card.corr .area-tag {
+      background: var(--corr-50);
+      color: var(--corr-800);
+    }
+
+    /* Estados de interacción del árbol */
+    .card.dim {
+      opacity: var(--dim);
+      filter: grayscale(40%);
+    }
+
+    .card.selected {
+      box-shadow: 0 0 0 2.5px var(--ink) !important;
+      border-color: var(--ink) !important;
+      transform: scale(1.02);
+      z-index: 5;
+    }
+
+    .card.pre {
+      box-shadow: 0 0 0 2px var(--rel-pre) !important;
+      border-color: var(--rel-pre) !important;
+      z-index: 2;
+    }
+
+    .card.post {
+      box-shadow: 0 0 0 2px var(--rel-post) !important;
+      border-color: var(--rel-post) !important;
+      z-index: 2;
+    }
+
+    /* Conectores SVG dinámicos */
+    svg#links {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    svg#links path {
+      fill: none;
+    }
+
+    .path-pre {
+      stroke: var(--rel-pre);
+      stroke-width: 2;
+      opacity: 0.88;
+    }
+
+    .path-post {
+      stroke: var(--rel-post);
+      stroke-width: 2;
+      opacity: 0.88;
+    }
+
+    ::-webkit-scrollbar {
+      height: 9px;
+      width: 9px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--line-strong);
+      border-radius: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    /* Planificación y avance */
+    #plan {
+      margin-top: 8px;
+      padding-top: 28px;
+      border-top: 2px solid var(--ink);
+      font-family: "Helvetica Neue", Arial, sans-serif;
+    }
+
+    #plan h2 {
+      font-family: Georgia, serif;
+      font-size: 22px;
+      font-weight: 400;
+      margin: 0 0 6px;
+    }
+
+    #plan .plan-sub {
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .plan-rules {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .plan-rules article {
+      background: var(--panel);
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .plan-rules h3 {
+      margin: 0 0 6px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .plan-rules .who-roger {
+      border-left: 4px solid var(--dev-roger);
+    }
+
+    .plan-rules .who-gonzalo {
+      border-left: 4px solid var(--dev-gonzalo);
+    }
+
+    .plan-rules .who-raul {
+      border-left: 4px solid var(--dev-raul);
+    }
+
+    .plan-rules .who-meta {
+      border-left: 4px solid var(--ink);
+    }
+
+    .sprint-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: var(--panel);
+      margin-bottom: 10px;
+    }
+
+    .sprint-table th {
+      text-align: left;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--ink-soft);
+      border-bottom: 1.5px solid var(--ink);
+      padding: 8px 10px;
+    }
+
+    .sprint-table td {
+      border-bottom: 1px solid var(--line);
+      padding: 10px;
+      vertical-align: top;
+      line-height: 1.4;
+    }
+
+    .sprint-table tr.sprint-done {
+      background: #f3faf4;
+    }
+
+    .sprint-table tr.sprint-now {
+      background: #fffbeb;
+    }
+
+    .sprint-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 3px;
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .sprint-tag.done {
+      background: var(--dev-roger);
+    }
+
+    .sprint-tag.now {
+      background: #d97706;
+    }
+
+    .sprint-table .schema-pill {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 3px;
+      color: #fff;
+    }
+
+    .sprint-table .schema-pill.auth {
+      background: var(--auth-600);
+    }
+
+    .sprint-table .schema-pill.catalog {
+      background: var(--ctlg-600);
+    }
+
+    .sprint-table .schema-pill.pricing {
+      background: var(--pric-600);
+    }
+
+    .sprint-table .schema-pill.suppliers {
+      background: var(--supl-600);
+    }
+
+    .sprint-table .schema-pill.sales {
+      background: var(--sals-600);
+    }
+
+    .sprint-table .schema-pill.billing {
+      background: var(--bill-600);
+    }
+
+    .sprint-table .schema-pill.passengers {
+      background: var(--pass-600);
+    }
+
+    .sprint-table .schema-pill.operations {
+      background: var(--oper-600);
+    }
+
+    .sprint-table .schema-pill.identity_lookup {
+      background: var(--idlk-600);
+    }
+
+    .sprint-table .schema-pill.people {
+      background: var(--peop-600);
+    }
+
+    .sprint-table .schema-pill.i18n {
+      background: var(--i18n-600);
+    }
+
+    .sprint-table .schema-pill.correspondence {
+      background: var(--corr-600);
+    }
+
+    .sprint-table .tbl-list code {
+      display: inline-block;
+      margin: 0 4px 4px 0;
+      font-size: 12px;
+    }
+
+    .sprint-table .note {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    .tbl-item {
+      margin-bottom: 10px;
+    }
+
+    .us {
+      font-size: 12px;
+      color: var(--ink);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .us-ac,
+    .us-card ul {
+      margin: 4px 0 0 18px;
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    .us-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin: 8px 0;
+    }
+
+    .us-card.is-process {
+      background: #fffbeb;
+      border-color: #fcd34d;
+    }
+
+    .us-card h4 {
+      margin: 0 0 6px;
+      font-size: 13px;
+    }
+
+    .us-sprint {
+      margin: 18px 0 8px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--ink-soft);
+    }
+
+    #contrato {
+      margin: 22px 0 8px;
+    }
+
+    #contrato h3,
+    #contrato h4 {
+      font-family: Georgia, serif;
+      font-weight: 400;
+    }
+
+    #contrato h3 {
+      font-size: 20px;
+      margin: 0 0 8px;
+    }
+
+    #contrato h4 {
+      font-size: 15px;
+      margin: 16px 0 8px;
+    }
+
+    .scope-list {
+      font-size: 13px;
+      line-height: 1.45;
+      margin: 0 0 12px 18px;
+    }
+
+    .scope-table td {
+      font-size: 12.5px;
+    }
+
+    .sprint-table td.sprint-cell {
+      white-space: nowrap;
+      border-right: 1px solid var(--line);
+    }
+
+    .owner-chip {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 10px;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .owner-chip.roger {
+      background: var(--dev-roger);
+    }
+
+    .owner-chip.gonzalo {
+      background: var(--dev-gonzalo);
+    }
+
+    .owner-chip.raul {
+      background: var(--dev-raul);
+    }
+
+    .card .owner-pending {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 8.5px;
+      font-weight: 800;
+      border-radius: 10px;
+      padding: 1.5px 7px;
+      letter-spacing: 0.2px;
+      color: #fff;
+    }
+
+    .card .owner-pending.roger {
+      background: var(--dev-roger);
+    }
+
+    .card .owner-pending.gonzalo {
+      background: var(--dev-gonzalo);
+    }
+
+    .card .owner-pending.raul {
+      background: var(--dev-raul);
+    }
+
+    .card .sprint-mini {
+      font-size: 8px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin-left: 4px;
+    }
+
+    .progress-wrap {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 16px 0 8px;
+    }
+
+    .progress-box {
+      flex: 1;
+      min-width: 180px;
+      background: var(--panel);
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+
+    .progress-box label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--ink-soft);
+      font-weight: 700;
+    }
+
+    .bar {
+      height: 8px;
+      background: var(--line);
+      border-radius: 99px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+
+    .bar>span {
+      display: block;
+      height: 100%;
+      border-radius: 99px;
+    }
+
+    .muted {
+      color: var(--ink-soft);
+      font-size: 12.5px;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="wrap">
+
+    <div class="top">
+      <div>
+        <h1>Dependencias del Modelo de Datos — Agencia de Viajes</h1>
+        <div class="sub">Diagrama Relacional · Control de Avance de Equipo (Roger, Gonzalo, Raúl)</div>
+      </div>
+      <div class="stats">
+        <div><b>64</b>tablas</div>
+        <div class="stat-dev-roger"><b id="statRoger">52</b>Roger</div>
+        <div class="stat-dev-gonzalo"><b id="statGonzalo">9</b>Gonzalo</div>
+        <div class="stat-dev-raul"><b id="statRaul">3</b>Raúl</div>
+        <div><b id="statPending">0</b>Pendientes</div>
+        <div><b>87</b>relaciones</div>
+        <div><b>cierre 23 sep</b>100% hecho</div>
+      </div>
+    </div>
+
+    <div class="toolbar-group">
+      <!-- Filtro por Equipo -->
+      <div class="toolbar">
+        <span class="label">Equipo Devs:</span>
+        <div class="chip reset active" data-filter="all">Todos</div>
+        <div class="chip chip-roger" data-filter="dev-roger">✓ Roger (<span id="chipCountRoger">52</span>)</div>
+        <div class="chip chip-gonzalo" data-filter="dev-gonzalo">Gonzalo (<span id="chipCountGonzalo">9</span>)</div>
+        <div class="chip chip-raul" data-filter="dev-raul">Raúl (<span id="chipCountRaul">3</span>)</div>
+        <div class="chip" data-filter="dev-pending">Pendientes (<span id="chipCountPending">0</span>)</div>
+        <div class="chip" data-filter="dev-process">En proceso</div>
+      </div>
+
+      <!-- Filtro por Esquemas -->
+      <div class="toolbar">
+        <span class="label">Esquemas:</span>
+        <div class="chip" data-filter="AUTH"><span class="dot" style="background:var(--auth-600)"></span>Auth (7)</div>
+        <div class="chip" data-filter="PEOP"><span class="dot" style="background:var(--peop-600)"></span>People</div>
+        <div class="chip" data-filter="I18N"><span class="dot" style="background:var(--i18n-600)"></span>I18n</div>
+        <div class="chip" data-filter="CTLG"><span class="dot" style="background:var(--ctlg-600)"></span>Catalog</div>
+        <div class="chip" data-filter="PRIC"><span class="dot" style="background:var(--pric-600)"></span>Pricing</div>
+        <div class="chip" data-filter="SUPL"><span class="dot" style="background:var(--supl-600)"></span>Suppliers</div>
+        <div class="chip" data-filter="IDLK"><span class="dot" style="background:var(--idlk-600)"></span>IdentityLookup
+        </div>
+        <div class="chip" data-filter="SALS"><span class="dot" style="background:var(--sals-600)"></span>Sales</div>
+        <div class="chip" data-filter="BILL"><span class="dot" style="background:var(--bill-600)"></span>Billing</div>
+        <div class="chip" data-filter="PASS"><span class="dot" style="background:var(--pass-600)"></span>Passengers
+        </div>
+        <div class="chip" data-filter="OPER"><span class="dot" style="background:var(--oper-600)"></span>Operations
+        </div>
+        <div class="chip" data-filter="CORR"><span class="dot" style="background:var(--corr-600)"></span>Correspondence
+        </div>
+        <div class="chip" data-filter="I18N"><span class="dot" style="background:var(--i18n-600)"></span>I18n</div>
+      </div>
+
+      <!-- Filtro por Sprint -->
+      <div class="toolbar">
+        <span class="label">Sprint:</span>
+        <div class="chip" data-filter="sprint-0" title="10–20 ago">S0</div>
+        <div class="chip" data-filter="sprint-1" title="20–26 ago">S1</div>
+        <div class="chip" data-filter="sprint-2" title="27 ago – 2 sep">S2</div>
+        <div class="chip" data-filter="sprint-3" title="3–9 sep">S3</div>
+        <div class="chip" data-filter="sprint-4" title="10–16 sep">S4</div>
+        <div class="chip" data-filter="sprint-5" title="17–23 sep · cierre duro">S5</div>
+        <div class="chip" data-filter="sprint-6" title="24–30 sep · refactor bookings">S7</div>
+      </div>
+    </div>
+
+    <div id="detail">Haz clic en una tabla para ver su <b>árbol genealógico completo</b>: linaje previo <span
+        class="tagpre">(rojo, toda la cadena hacia atrás)</span> y cadena de impacto <span class="tagpost">(verde, toda
+        la cadena hacia adelante)</span>.</div>
+
+    <div id="boardScroll">
+      <div id="board">
+        <svg id="links">
+          <defs>
+            <marker id="arrow-pre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#b5502e" />
+            </marker>
+            <marker id="arrow-post" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6"
+              orient="auto">
+              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2e7d32" />
+            </marker>
+          </defs>
+        </svg>
+      </div>
+    </div>
+
+    <section id="plan">
+      <h2>Planificación y avance</h2>
+      <div class="plan-sub">Sprints de 1 semana · 20 ago – 23 sep 2026 · solo desarrollo (sin DevOps) · CIERRE 23 SEP — 100% HECHO · S7 24–30 sep en curso: refactor bookings (Roger + Raúl) + operatividad interna (Gonzalo)</div>
+
+      <div class="progress-wrap">
+        <div class="progress-box">
+          <label>Global (tablas)</label>
+          <div><b id="planDone">64</b> / <span id="planTotal">64</span> hechas · cierre 23 sep</div>
+          <div class="bar"><span id="barGlobal" style="width:100%;background:var(--ink)"></span></div>
+        </div>
+        <div class="progress-box">
+          <label>Roger</label>
+          <div><b id="planRogerDone">52</b> hechas · <span id="planRogerOwn">—</span> asignadas</div>
+          <div class="bar"><span id="barRoger" style="width:100%;background:var(--dev-roger)"></span></div>
+        </div>
+        <div class="progress-box">
+          <label>Gonzalo</label>
+          <div><b id="planGonzaloDone">9</b> hechas · <span id="planGonzaloOwn">—</span> asignadas</div>
+          <div class="bar"><span id="barGonzalo" style="width:100%;background:var(--dev-gonzalo)"></span></div>
+        </div>
+        <div class="progress-box">
+          <label>Raúl (carga baja)</label>
+          <div><b id="planRaulDone">3</b> hechas · <span id="planRaulOwn">—</span> asignadas</div>
+          <div class="bar"><span id="barRaul" style="width:100%;background:var(--dev-raul)"></span></div>
+        </div>
+      </div>
+
+      <div class="plan-rules">
+        <article class="who-meta">
+          <h3>Reglas</h3>
+          Cada tabla = módulo .NET (entidad + API; el admin lo cierra quien posee el schema). Sin DevOps. Sprint 0
+          cerrado por Roger. Gonzalo no toca dinero, cuentas, tarifas de venta ni cobros. Roger lleva el volumen y el
+          camino crítico.
+        </article>
+        <article class="who-roger">
+          <h3>Roger (carga alta)</h3>
+          Auth (hecho). <code>currencies</code> (hecho). <code>people</code> + rol <code>suppliers</code> (hecho). Lib
+          <code>identity_lookup</code> (hecho). Roles <code>customers</code> + <code>sellers</code> (hecho: API +
+          admin). Tarifario por variantes + <code>tour_add_ons</code> (hecho, S4). <code>tour_departures</code> (hecho).
+          <code>bookings</code> + <code>booking_items</code> (hecho). Schema <code>correspondence</code> completo en S4,
+          fuera de plan (hecho). Pendiente de dinero: payment_holders, payments
+          y el resto de operations. Encaje de módulos y PRs.
+        </article>
+        <article class="who-gonzalo">
+          <h3>Gonzalo (solo catálogo)</h3>
+          Schema <b>catalog</b> de punta a punta, <b>hasta S5</b>, sin tablas de dinero: idiomas, servicios,
+          recomendaciones, tours, itinerarios, imágenes. Textos en <code>i18n.entity_translations</code> (no hay
+          <code>*_translations</code> por entidad). Admin catalog. Sin currencies, tarifas, cobros ni accounts.
+        </article>
+        <article class="who-raul">
+          <h3>Raúl (carga baja)</h3>
+          Tres piezas: <b>exchange_rates</b> (S1), <b>passengers</b> (S4), <b>passenger_documents</b> (S5). Sin tarifas
+          ni cobros.
+        </article>
+      </div>
+
+      <table class="sprint-table" id="sprintSchemaTable">
+        <thead>
+          <tr>
+            <th>Sprint</th>
+            <th>Fechas</th>
+            <th>Schema</th>
+            <th>Tablas a desarrollar</th>
+            <th>Dev</th>
+          </tr>
+        </thead>
+        <tbody id="sprintSchemaBody"></tbody>
+      </table>
+      <p class="muted">Si no está en este HTML ni en ClickUp, no está comprometido. Historias abajo (Como / quiero /
+        para).</p>
+
+      <div id="contrato">
+        <h3>Contrato de alcance (sí / no)</h3>
+        <p>El equipo justifica <b>qué hará y qué no</b> con este bloque + las historias. Cierre 23 sep 2026. Sin DevOps.
+        </p>
+
+        <h4>Definition of Done (cada tabla)</h4>
+        <ol class="scope-list">
+          <li>Entidad + EF <code>ToTable("tabla", "esquema")</code> + migración.</li>
+          <li>Commands/Queries (1 archivo) + DTOs/mapper OpenAPI.</li>
+          <li>Controller + <code>AuthorizePermission(Resource, Action)</code>.</li>
+          <li>Admin: listado paginado y ficha (salvo que la historia diga CRUD mínimo / sin admin).</li>
+          <li>Permiso en catálogo; launcher si es app nueva.</li>
+          <li>Seeder solo si la historia lo pide. SQL suelto <b>no</b> es Done.</li>
+        </ol>
+
+        <h4>Fuera de alcance (nadie, hasta el 23 sep)</h4>
+        <ul class="scope-list">
+          <li>DevOps, CI extra, DNS, servidores, Docker de prod.</li>
+          <li>Web pública, cotizador para el cliente final, app móvil.</li>
+          <li>Pasarela real (Stripe/Culqi/Niubiz). <code>payments</code> = registro de abonos, no cobro online.</li>
+          <li>Comisiones, reportes contables, facturación SUNAT, multi-agencia.</li>
+          <li>Rediseñar <code>schema.sql</code>. Rehacer auth (S0 cerrado; bugs sí). <code>sellers.account_id</code>
+            opcional sin FK (hecho en S2).</li>
+        </ul>
+
+        <table class="sprint-table scope-table">
+          <thead>
+            <tr>
+              <th>Dev</th>
+              <th>HARÁ</th>
+              <th>NO HARÁ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="owner-chip roger">Roger</span></td>
+              <td>Auth (hecho). <code>currencies</code> (hecho). People + rol Suppliers + IdentityLookup. Customers +
+                sellers (roles 1:1 sobre Person, admin). Rates/supplements (hecho). Departures (hecho). Bookings +
+                items (hecho). <code>correspondence</code>: buzón Gmail del asesor, envío/recepción real y bandeja
+                en el admin (hecho, no estaba planificado). Pendiente: payment_holders, payments, booking_services,
+                incidents si hay tiempo. Encaje de PRs.</td>
+              <td>Catálogo no monetario de Gonzalo. Pasajeros/documentos de Raúl. DevOps. Pasarela real.</td>
+            </tr>
+            <tr>
+              <td><span class="owner-chip gonzalo">Gonzalo</span></td>
+              <td><code>languages</code>, <code>services</code>, <code>recommendations</code>, <code>tours</code> (API
+                hecho), <code>i18n.entity_translations</code> (API hecho), itineraries (API hecho), tour_services/recommendations (API hecho),
+                tour_images (API hecho). Admin de ese catálogo hasta S5.</td>
+              <td><code>currencies</code>. Cualquier monto (rates, supplements, exchange_rates, itinerary_costs,
+                net_cost, totals, payments). Sellers/accounts. Cobros. Salidas operativas.</td>
+            </tr>
+            <tr>
+              <td><span class="owner-chip raul">Raúl</span></td>
+              <td>S1 <code>exchange_rates</code> (sin tarifas de tour). S4 <code>passengers</code> (sin cobros). S5
+                <code>passenger_documents</code>.</td>
+              <td>Precios, reservas, billing, suppliers, catálogo de tours, auth. Resto del sprint: otros proyectos.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h4>Bloqueos (si falta el entregable, se justifica espera; no inventar la tabla ajena)</h4>
+        <table class="sprint-table scope-table">
+          <thead>
+            <tr>
+              <th>Entrega</th>
+              <th>Mínimo usable</th>
+              <th>Cuándo</th>
+              <th>Lo necesita</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Gonzalo</td>
+              <td><code>languages</code> + <code>tours</code> (API + alta admin)</td>
+              <td>fin S1</td>
+              <td>Roger rates S2, bookings S4</td>
+            </tr>
+            <tr>
+              <td>Gonzalo</td>
+              <td><code>services</code></td>
+              <td>fin S1</td>
+              <td>Roger supplier_services S2</td>
+            </tr>
+            <tr>
+              <td>Gonzalo</td>
+              <td><code>itineraries</code></td>
+              <td>fin S2</td>
+              <td>Roger itinerary_costs S3</td>
+            </tr>
+            <tr>
+              <td>Roger</td>
+              <td><code>currencies</code> ✅</td>
+              <td>fin S1</td>
+              <td>Tarifas vivas (`tour_tariffs`, `tour_add_ons`, `supplier_services`) usan FK a <code>currencies.id</code>.
+                Snapshots de venta/ops y <code>exchange_rates</code> siguen ISO <code>VARCHAR(3)</code>.</td>
+            </tr>
+            <tr>
+              <td>Roger</td>
+              <td><code>people</code> + rol <code>suppliers</code> + lookup DNI/RUC</td>
+              <td>fin S1</td>
+              <td>operaciones / fichas de compra</td>
+            </tr>
+            <tr>
+              <td>Raúl</td>
+              <td><code>exchange_rates</code></td>
+              <td>fin S1</td>
+              <td>Roger snapshot TC en bookings S4</td>
+            </tr>
+            <tr>
+              <td>Roger</td>
+              <td><code>booking_items</code></td>
+              <td>S4 — entregado</td>
+              <td>Raúl <code>passengers</code> (cuelga de la línea vendida, no del titular de pago)</td>
+            </tr>
+            <tr>
+              <td>Raúl</td>
+              <td><code>passengers</code></td>
+              <td>fin S4</td>
+              <td>Roger passenger_departures S5</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p><b>Recorte si no llega el 23 sep:</b> primero <code>incidents</code>, luego pulido launcher, luego UI de
+          documentos, luego “vistas bonitas”. <b>No se recorta:</b> tours + rates + bookings + payments.</p>
+      </div>
+      <h3 style="margin-top:22px;font-family:Georgia,serif;font-weight:400;">Historias de usuario</h3>
+      <div id="storiesBySprint"></div>
+    </section>
+
+  </div>
+
+  <script>
+    const levels = [
+      {
+        n: 1, name: "Nivel 1 (Base)", tables: 13, courses: [
+          { id: 1, code: "auth", name: "accounts", area: "AUTH", owner: "Roger", sprint: 0, done: true, doneBy: "Roger", pre: [] },
+          { id: 2, code: "auth", name: "roles", area: "AUTH", owner: "Roger", sprint: 0, done: true, doneBy: "Roger", pre: [] },
+          { id: 3, code: "catalog", name: "languages", area: "CTLG", owner: "Gonzalo", sprint: 1, done: true, doneBy: "Gonzalo", pre: [] },
+          { id: 4, code: "catalog", name: "currencies", area: "CTLG", owner: "Roger", sprint: 1, done: true, doneBy: "Roger", pre: [] },
+          { id: 5, code: "catalog", name: "services", area: "CTLG", owner: "Gonzalo", sprint: 1, done: true, doneBy: "Gonzalo", pre: [] },
+          { id: 6, code: "catalog", name: "recommendations", area: "CTLG", owner: "Gonzalo", sprint: 1, done: true, doneBy: "Gonzalo", pre: [] },
+          { id: 7, code: "catalog", name: "tours", area: "CTLG", owner: "Gonzalo", sprint: 1, done: true, doneBy: "Gonzalo", pre: [] },
+          { id: 9, code: "suppliers", name: "supplier_categories", area: "SUPL", owner: "Roger", sprint: 1, done: true, doneBy: "Roger", pre: [] },
+          { id: 45, code: "people", name: "people", area: "PEOP", owner: "Roger", sprint: 1, done: true, doneBy: "Roger", pre: [] },
+          { id: 41, code: "identity_lookup", name: "natural_person_cache", area: "IDLK", owner: "Roger", sprint: 1, done: true, doneBy: "Roger", pre: [] },
+          { id: 42, code: "identity_lookup", name: "sunat_contributor_cache", area: "IDLK", owner: "Roger", sprint: 1, done: true, doneBy: "Roger", pre: [] },
+          /* Tabla polimórfica: reemplaza las 5 tablas *_translations por entidad.
+             Sin FK — la coherencia la sostiene TranslatableRegistry, no el esquema. */
+          { id: 51, code: "i18n", name: "entity_translations", area: "I18N", owner: "Gonzalo", sprint: 1, done: true, doneBy: "Gonzalo", pre: [3] },
+          /* Vocabulario global de ejes de variación: no cuelga de ningún tour, se reutiliza. */
+          { id: 56, code: "pricing", name: "variant_attributes", area: "PRIC", owner: "Roger", sprint: 4, done: true, doneBy: "Roger", pre: [] }
+        ]
+      },
+      {
+        n: 2, name: "Nivel 2", tables: 25, courses: [
+          { id: 8, code: "pricing", name: "exchange_rates", area: "PRIC", owner: "Raul", sprint: 1, done: true, doneBy: "Raul", pre: [4] },
+          { id: 10, code: "auth", name: "account_preferences", area: "AUTH", owner: "Roger", sprint: 0, done: true, doneBy: "Roger", pre: [1] },
+          { id: 11, code: "auth", name: "account_roles", area: "AUTH", owner: "Roger", sprint: 0, done: true, doneBy: "Roger", pre: [1, 2] },
+          { id: 12, code: "auth", name: "role_permissions", area: "AUTH", owner: "Roger", sprint: 0, done: true, doneBy: "Roger", pre: [2] },
+          { id: 13, code: "auth", name: "sessions", area: "AUTH", owner: "Roger", sprint: 0, done: true, doneBy: "Roger", pre: [1] },
+          /* service_translations (14), recommendation_translations (15) y tour_translations (16)
+             se eliminaron: el módulo I18n las reemplazó por i18n.entity_translations (51). */
+          { id: 17, code: "catalog", name: "tour_images", area: "CTLG", owner: "Gonzalo", sprint: 3, done: true, doneBy: "Gonzalo", pre: [7] },
+          { id: 18, code: "catalog", name: "tour_services", area: "CTLG", owner: "Gonzalo", sprint: 3, done: true, doneBy: "Gonzalo", pre: [7, 5] },
+          { id: 19, code: "catalog", name: "tour_recommendations", area: "CTLG", owner: "Gonzalo", sprint: 3, done: true, doneBy: "Gonzalo", pre: [7, 6] },
+          { id: 20, code: "catalog", name: "itineraries", area: "CTLG", owner: "Gonzalo", sprint: 2, done: true, doneBy: "Gonzalo", pre: [7] },
+          /* Clasificación de tours (S5, no estaba planificado): tres catálogos maestros
+             independientes calcados 1:1 de recommendations (6), cada uno M:N con tours (7). */
+          { id: 65, code: "catalog", name: "tour_categories", area: "CTLG", owner: "Roger", sprint: 5, done: true, doneBy: "Roger", pre: [] },
+          { id: 66, code: "catalog", name: "destinations", area: "CTLG", owner: "Roger", sprint: 5, done: true, doneBy: "Roger", pre: [] },
+          { id: 67, code: "catalog", name: "tags", area: "CTLG", owner: "Roger", sprint: 5, done: true, doneBy: "Roger", pre: [] },
+          { id: 68, code: "catalog", name: "tour_category_links", area: "CTLG", owner: "Roger", sprint: 5, done: true, doneBy: "Roger", pre: [7, 65] },
+          { id: 69, code: "catalog", name: "tour_destination_links", area: "CTLG", owner: "Roger", sprint: 5, done: true, doneBy: "Roger", pre: [7, 66] },
+          { id: 70, code: "catalog", name: "tour_tag_links", area: "CTLG", owner: "Roger", sprint: 5, done: true, doneBy: "Roger", pre: [7, 67] },
+          /* `rates` (matriz plana, un precio por combinación) se reemplazó en S4 por el modelo
+             de variantes tipo Odoo: ver las tablas 56-63. `rate_supplements` se renombró a
+             `tour_add_ons` porque no son ejes de variante, son líneas de venta aparte. */
+          { id: 22, code: "pricing", name: "tour_add_ons", area: "PRIC", owner: "Roger", sprint: 4, done: true, doneBy: "Roger", pre: [7, 4] },
+          { id: 57, code: "pricing", name: "variant_attribute_values", area: "PRIC", owner: "Roger", sprint: 4, done: true, doneBy: "Roger", pre: [56] },
+          { id: 58, code: "pricing", name: "tour_tariffs", area: "PRIC", owner: "Roger", sprint: 4, done: true, doneBy: "Roger", pre: [7, 4] },
+          { id: 59, code: "pricing", name: "tour_attribute_lines", area: "PRIC", owner: "Roger", sprint: 4, done: true, doneBy: "Roger", pre: [7, 56] },
+          { id: 60, code: "pricing", name: "tour_variants", area: "PRIC", owner: "Roger", sprint: 4, done: true, doneBy: "Roger", pre: [7] },
+          { id: 23, code: "suppliers", name: "suppliers", area: "SUPL", owner: "Roger", sprint: 1, done: true, doneBy: "Roger", pre: [9, 45] },
+          { id: 46, code: "people", name: "natural_persons", area: "PEOP", owner: "Roger", sprint: 1, done: true, doneBy: "Roger", pre: [45] },
+          { id: 47, code: "people", name: "legal_entities", area: "PEOP", owner: "Roger", sprint: 1, done: true, doneBy: "Roger", pre: [45] },
+          { id: 48, code: "people", name: "addresses", area: "PEOP", owner: "Roger", sprint: 1, done: true, doneBy: "Roger", pre: [45] },
+          { id: 49, code: "people", name: "phones", area: "PEOP", owner: "Roger", sprint: 1, done: true, doneBy: "Roger", pre: [45] },
+          { id: 50, code: "people", name: "contact_emails", area: "PEOP", owner: "Roger", sprint: 1, done: true, doneBy: "Roger", pre: [45] },
+          { id: 43, code: "identity_lookup", name: "legal_representative_cache", area: "IDLK", owner: "Roger", sprint: 1, done: true, doneBy: "Roger", pre: [42] },
+          { id: 44, code: "identity_lookup", name: "legal_establishment_cache", area: "IDLK", owner: "Roger", sprint: 1, done: true, doneBy: "Roger", pre: [42] },
+          { id: 24, code: "sales", name: "customers", area: "SALS", owner: "Roger", sprint: 2, done: true, doneBy: "Roger", pre: [45, 3] },
+          { id: 25, code: "sales", name: "sellers", area: "SALS", owner: "Roger", sprint: 2, done: true, doneBy: "Roger", pre: [45, 1] },
+          /* Buzón del asesor: 1:1 con accounts por account_id, sin FK — mismo criterio
+             que sellers.account_id. Todo el esquema correspondence va sin FK. */
+          { id: 52, code: "correspondence", name: "mailbox_accounts", area: "CORR", owner: "Roger", sprint: 4, done: true, doneBy: "Roger", pre: [1] }
+        ]
+      },
+      {
+        n: 3, name: "Nivel 3", tables: 7, courses: [
+          { id: 26, code: "auth", name: "api_tokens", area: "AUTH", owner: "Roger", sprint: 0, done: true, doneBy: "Roger", pre: [1, 13] },
+          /* itinerary_translations (27) y rate_supplement_translations (28) se eliminaron:
+             el módulo I18n las reemplazó por i18n.entity_translations (51). Registrar una
+             entidad como traducible ya no es una tabla, es una línea en TranslatableRegistry. */
+          { id: 29, code: "suppliers", name: "supplier_services", area: "SUPL", owner: "Roger", sprint: 2, done: true, doneBy: "Roger", pre: [23, 5, 4] },
+          { id: 30, code: "suppliers", name: "itinerary_costs", area: "SUPL", owner: "Roger", sprint: 3, done: true, doneBy: "Roger", pre: [20, 5, 23, 4] },
+          /* tour_departures (31) eliminada en chore/remove-salidas (nov 2026,
+             migración RemoveTourDepartures): sin salidas ni manifiesto. */
+          { id: 32, code: "sales", name: "bookings", area: "SALS", owner: "Roger", sprint: 4, done: true, doneBy: "Roger", pre: [7, 24, 25, 3] },
+          /* Un hilo real de correo. customer_id es opcional: se resuelve por el correo del
+             participante contra people.contact_emails, así que un hilo puede existir sin cliente. */
+          { id: 53, code: "correspondence", name: "email_threads", area: "CORR", owner: "Roger", sprint: 4, done: true, doneBy: "Roger", pre: [52, 24] },
+          { id: 61, code: "pricing", name: "tour_attribute_values", area: "PRIC", owner: "Roger", sprint: 4, done: true, doneBy: "Roger", pre: [59, 57] },
+          /* Los tramos cuelgan de la variante, no del tour: es lo que permite que un privado
+             para 2 pax valga distinto por cabeza que para 8. */
+          { id: 62, code: "pricing", name: "variant_price_tiers", area: "PRIC", owner: "Roger", sprint: 4, done: true, doneBy: "Roger", pre: [60] }
+        ]
+      },
+      {
+        n: 4, name: "Nivel 4", tables: 4, courses: [
+          /* Una línea es una variante O un extra, nunca ambos; y congela la etiqueta de la
+             combinación, porque los valores del tarifario se pueden renombrar después. */
+          { id: 33, code: "sales", name: "booking_items", area: "SALS", owner: "Roger", sprint: 4, done: true, doneBy: "Roger", pre: [32, 60, 22] },
+          { id: 63, code: "pricing", name: "tour_variant_values", area: "PRIC", owner: "Roger", sprint: 4, done: true, doneBy: "Roger", pre: [60, 61, 56] },
+          /* assigned_amount: la cuenta por cobrar real, en la moneda de la reserva. Se crea solo
+   cuando la reserva pasa a tener algo que cobrar, con el cliente y el 100% del total. */
+{ id: 34, code: "billing", name: "payment_holders", area: "BILL", owner: "Roger", sprint: 4, done: true, doneBy: "Roger", pre: [32] },
+          /* provider_message_id (el Message-ID real del correo) es único por buzón: es la
+             clave de idempotencia de la sincronización entrante y la que arma los hilos. */
+          { id: 54, code: "correspondence", name: "email_messages", area: "CORR", owner: "Roger", sprint: 4, done: true, doneBy: "Roger", pre: [53, 52] }
+        ]
+      },
+      {
+        n: 5, name: "Nivel 5", tables: 4, courses: [
+          /* Guarda lo que entró (amount/currency) y su equivalente en la moneda de la reserva
+   (converted_amount) con el tipo de cambio congelado. Sólo converted_amount mueve el
+   saldo. Una devolución es otra fila con reverses_payment_id apuntando al original. */
+{ id: 35, code: "billing", name: "payments", area: "BILL", owner: "Roger", sprint: 4, done: true, doneBy: "Roger", pre: [34] },
+          /* Cuelga de la línea vendida, no del titular de pago: el pasajero consume un asiento
+             concreto (cuál de los tres usa el boleto de estudiante) y no tiene responsabilidad
+             de cobro. El tipo sale de booking_items.variant_label, no se guarda de nuevo. */
+          { id: 36, code: "passengers", name: "passengers", area: "PASS", owner: "Raul", sprint: 4, done: true, doneBy: "Raul", pre: [33] },
+          /* Solo metadata del adjunto; el archivo vive en Storage/R2, no en la BD. */
+          { id: 55, code: "correspondence", name: "email_attachments", area: "CORR", owner: "Roger", sprint: 4, done: true, doneBy: "Roger", pre: [54] },
+          /* Opciones de ejes Never: no son parte de la combinación (no cambian precio ni
+             variante), pero operaciones las necesita, así que cuelgan de la línea. */
+          { id: 64, code: "sales", name: "booking_item_values", area: "SALS", owner: "Roger", sprint: 4, done: true, doneBy: "Roger", pre: [33, 61] }
+        ]
+      },
+      {
+        n: 6, name: "Nivel 6", tables: 3, courses: [
+          { id: 37, code: "passengers", name: "passenger_documents", area: "PASS", owner: "Raul", sprint: 5, done: true, doneBy: "Raul", pre: [36] },
+          /* passenger_departures (38) eliminada en chore/remove-salidas (nov 2026,
+             migración RemoveTourDepartures): sin manifiesto. */
+          { id: 39, code: "operations", name: "booking_services", area: "OPER", owner: "Roger", sprint: 5, pre: [32, 20, 5, 23, 36], done: true, doneBy: "Roger" },
+          { id: 40, code: "operations", name: "incidents", area: "OPER", owner: "Roger", sprint: 5, done: true, doneBy: "Roger", pre: [32, 36] }
+        ]
+      }
+    ];
+
+
+    const STORIES = {
+      "auth.accounts": {
+        "as": "quien arma el equipo en el admin",
+        "want": "dar de alta a la gente con su correo y, si ya no trabaja acá, guardarlas sin borrarlas",
+        "so": "cada uno entre con su usuario y no compartamos una sola cuenta",
+        "ac": ["CRUD cuentas", "archivo (soft-delete)", "permisos Account:*"]
+      },
+      "auth.roles": {
+        "as": "admin de la agencia",
+        "want": "tener roles de verdad (ventas, ops, admin) y no una lista suelta de checks",
+        "so": "armar un perfil nuevo no sea copiar permisos a mano uno por uno",
+        "ac": ["CRUD roles", "no borrar rol si tiene cuentas", "permisos Role:*"]
+      },
+      "auth.account_preferences": {
+        "as": "quien usa el panel todos los días",
+        "want": "que se acuerde cómo dejé el launcher, el dock y el tema",
+        "so": "al día siguiente no tenga que reordenar todo",
+        "ac": ["GET/PUT preferences", "defaults si no hay fila"]
+      },
+      "auth.account_roles": {
+        "as": "admin",
+        "want": "ponerle a alguien más de un rol si hace falta",
+        "so": "la misma persona pueda vender y también meterse a operaciones",
+        "ac": ["asignar/quitar roles", "Account:Update"]
+      },
+      "auth.role_permissions": {
+        "as": "admin",
+        "want": "decir qué puede hacer cada rol, a lo Resource:Action",
+        "so": "si no le toca, la API lo corte y listo",
+        "ac": ["catálogo de permisos", "superadmin *:*"]
+      },
+      "auth.sessions": {
+        "as": "cualquiera con sesión abierta",
+        "want": "ver en qué dispositivos estoy y poder cerrarlos",
+        "so": "si se me pierde el celu, corto esa sesión y no me quedo expuesto",
+        "ac": ["listar sesiones", "revocar una", "revocar otras"]
+      },
+      "auth.api_tokens": {
+        "as": "el propio admin (y lo que venga después)",
+        "want": "un access y un refresh que no vayan en claro",
+        "so": "hablar con la API sin depender siempre de la cookie",
+        "ac": ["login emite tokens", "refresh rota", "logout revoca"]
+      },
+      "catalog.languages": {
+        "as": "quien carga el catálogo",
+        "want": "tener los idiomas (es, en, etc.) y uno solo marcado como default",
+        "so": "traducir tours e itinerarios sin inventar códigos a lo loco",
+        "ac": ["CRUD admin", "índice único is_default", "seeder ES+EN", "permiso Language:*"]
+      },
+      "catalog.currencies": {
+        "as": "Roger (lado comercial)",
+        "want": "la lista de monedas de verdad (USD, PEN, símbolo, si está activa)",
+        "so": "tarifas, tipo de cambio y reservas no usen un string cualquiera",
+        "ac": ["CRUD API + admin", "seeder USD/PEN/EUR/BRL/GBP", "permiso Currency:*", "Gonzalo no toca esta tabla"]
+      },
+      "catalog.services": {
+        "as": "quien arma el catálogo",
+        "want": "anotar las piezas sueltas (entrada, guía, tren, almuerzo) sin el texto lindo todavía",
+        "so": "después las reutilice en inclusiones, costos y lo que se compra en campo",
+        "ac": ["CRUD estructural", "is_active", "el nombre vive en i18n.entity_translations"]
+      },
+      "catalog.recommendations": {
+        "as": "quien arma el catálogo",
+        "want": "un listado de tips (bloqueador, zapatos de trekking) que no estén pegados a un solo tour",
+        "so": "colgarlos en varios productos sin copiar el párrafo",
+        "ac": ["CRUD estructural", "texto en i18n.entity_translations"]
+      },
+      "catalog.tour_categories": {
+        "as": "quien organiza el catálogo",
+        "want": "clasificar cada tour por tipo (trekking, cultural, aventura)",
+        "so": "poder filtrar y buscar el catálogo por tipo de producto",
+        "ac": ["CRUD estructural calcado de recommendations", "texto en i18n.entity_translations", "un tour puede tener varias categorías"]
+      },
+      "catalog.destinations": {
+        "as": "quien organiza el catálogo",
+        "want": "clasificar cada tour por lugar (Cusco, Valle Sagrado, Arequipa)",
+        "so": "poder filtrar y buscar el catálogo por destino",
+        "ac": ["CRUD estructural calcado de recommendations", "texto en i18n.entity_translations", "catálogo plano, sin jerarquía país/región por ahora"]
+      },
+      "catalog.tags": {
+        "as": "quien arma un tour",
+        "want": "etiquetarlo libremente (apto niños, romántico, fotografía) sin pedirle a nadie que dé de alta la etiqueta antes",
+        "so": "clasificar casos que no encajan en categoría ni destino",
+        "ac": ["CRUD estructural calcado de recommendations", "alta al vuelo desde el picker del tour", "texto en i18n.entity_translations"]
+      },
+      "i18n.entity_translations": {
+        "as": "quien carga el catálogo",
+        "want": "escribir el texto de cualquier entidad en otro idioma sin que haga falta una tabla nueva",
+        "so": "la web y los documentos salgan traducidos, y sumar un idioma o un catálogo no cueste una migración",
+        "ac": ["clave única (entity_type, entity_id, locale, field)", "el español se espeja desde la entidad vía IEntityTranslationSync, no se edita acá", "qué es traducible lo decide TranslatableRegistry, no el esquema: Tour, Service, Recommendation, Itinerary, RateSupplement", "CRUD /api/entity-translations para los locales de la landing", "reemplaza las 5 tablas *_translations"]
+      },
+      "catalog.tours": {
+        "as": "quien diseña los paquetes",
+        "want": "crear el tour con sus días/noches y si está activo o no",
+        "so": "haya un producto al que después le cuelgue itinerario, fotos, tarifas y reservas",
+        "ac": ["CRUD", "days>0 nights>=0", "listado admin paginado", "desbloquea rates/itineraries/bookings"]
+      },
+      "pricing.exchange_rates": {
+        "as": "Raúl en caja",
+        "want": "cargar el dólar (u otro par) del día, compra y venta",
+        "so": "cuando coticemos usemos el tipo de ese día y no uno inventado",
+        "ac": ["CRUD por fecha+par", "buy/sell > 0", "sin montos de tour", "UI mínima"]
+      },
+      "suppliers.supplier_categories": {
+        "as": "quien arma el directorio de proveedores",
+        "want": "separarlos por tipo (hotel, guía, transporte, tren, restaurant) y si se puede con un color",
+        "so": "en la lista se entienda de un vistazo qué es cada uno",
+        "ac": ["CRUD API + admin", "nombre único si activo", "color_hex opcional #RRGGBB", "seeder Hoteles/Guías/Transportes/Trenes/Restaurantes", "permiso SupplierCategory:*"]
+      },
+      "suppliers.suppliers": {
+        "as": "quien negocia con hoteles y transportistas",
+        "want": "registrar al proveedor como rol sobre una persona (natural o empresa), con categoría y contactos en People, y que DNI/RUC me complete lo de RENIEC/SUNAT",
+        "so": "ops no tenga que preguntar a cada rato a quién le compramos el tren o el hotel, y el mismo directorio sirva para otros roles",
+        "ac": ["CRUD API + admin", "FK person Restrict + unique", "FK categoría Restrict", "tabs Persona/Empresa", "phones/emails/addresses 1:N en people", "lookup DNI 8 / RUC 11 (IdentityLookup)", "permiso Supplier:*"]
+      },
+      "people.people": {
+        "as": "quien da de alta terceros o usuarios",
+        "want": "un directorio único de personas (agregado base TPT)",
+        "so": "proveedor, cuenta u otro rol no duplique nombre y documento",
+        "ac": ["esquema people", "tabla people + IsActive", "sin admin propio (se hidrata vía suppliers)", "permiso Person:* en catálogo"]
+      },
+      "people.natural_persons": {
+        "as": "quien carga un guía o chofer",
+        "want": "ficha natural con DNI o pasaporte único",
+        "so": "no haya dos personas con el mismo documento",
+        "ac": ["TPT natural_persons", "unique (document_type, normalized_document_number)", "find-or-create al crear proveedor"]
+      },
+      "people.legal_entities": {
+        "as": "quien carga un hotel o agencia",
+        "want": "ficha jurídica con RUC 11 único y razón social",
+        "so": "el mismo RUC no se dé de alta dos veces",
+        "ac": ["TPT legal_entities", "unique ruc", "find-or-create al crear proveedor"]
+      },
+      "people.addresses": {
+        "as": "quien ficha al proveedor",
+        "want": "guardar una o más direcciones ligadas a la persona",
+        "so": "fiscal y operativa no se mezclen en columnas sueltas del rol",
+        "ac": ["person_id FK cascade", "is_default / is_document_address", "admin al menos una línea en el form de proveedor"]
+      },
+      "people.phones": {
+        "as": "ops que llama al hotel",
+        "want": "varios teléfonos con uno primario",
+        "so": "no perder el celular si también hay fijo",
+        "ac": ["1:N person_id", "type Mobile/Landline/WhatsApp/Other", "is_primary"]
+      },
+      "people.contact_emails": {
+        "as": "quien cotiza con el proveedor",
+        "want": "varios correos con uno primario",
+        "so": "contabilidad y reservas no compartan un único campo",
+        "ac": ["1:N person_id", "type Personal/Work/Other", "is_primary"]
+      },
+      "identity_lookup.natural_person_cache": {
+        "as": "quien está dando de alta a un guía o un chofer",
+        "want": "poner el DNI, buscar, y que me traiga el nombre",
+        "so": "no escribirlo a mano ni consultar RENIEC cada vez que sale el mismo documento",
+        "ac": ["GET /api/identity-lookup/by-dni/{dni}", "cache identity_lookup.natural_person_cache", "sin permiso extra (sesión)"]
+      },
+      "identity_lookup.sunat_contributor_cache": {
+        "as": "quien carga una empresa (hotel, agencia, transporte)",
+        "want": "buscar el RUC y que me salga la razón social",
+        "so": "no copiar mal el nombre de la ficha de SUNAT",
+        "ac": ["GET /api/identity-lookup/by-ruc/{ruc}", "cache identity_lookup.sunat_contributor_cache"]
+      },
+      "identity_lookup.legal_representative_cache": {
+        "as": "quien consultó un RUC",
+        "want": "que se queden guardados los representantes que trajo la consulta",
+        "so": "si vuelvo a abrir el mismo RUC, no se pierda esa parte de la ficha",
+        "ac": ["FK a sunat_contributor_cache", "poblado en lookup RUC", "sin admin propio"]
+      },
+      "identity_lookup.legal_establishment_cache": {
+        "as": "quien consultó un RUC",
+        "want": "que también quede el domicilio fiscal y los anexos",
+        "so": "no tener que volver a SUNAT solo para ver dónde está el local",
+        "ac": ["FK a sunat_contributor_cache", "GET .../by-ruc/{ruc}/establishments", "sin admin propio"]
+      },
+      "catalog.itineraries": {
+        "as": "quien arma el producto",
+        "want": "dejar armado el Día 1, Día 2… aunque el texto venga después",
+        "so": "después le cuelgue costos y el texto de cada día en i18n.entity_translations",
+        "ac": ["CRUD day_number único por tour", "day_number > 0", "título/relato en i18n (no tabla itinerary_translations)"]
+      },
+      "pricing.variant_attributes": {
+        "as": "quien configura el tarifario",
+        "want": "tener un catálogo de ejes (modalidad, tipo de pasajero, nacionalidad, acomodación) reutilizable entre tours",
+        "so": "no escribir 'SHARED' a mano en cada tour y que una diferencia de tipeo rompa la cotización",
+        "ac": ["CRUD con código único", "nombre visible en i18n", "no se borra si un tour lo usa"]
+      },
+      "pricing.variant_attribute_values": {
+        "as": "quien configura el tarifario",
+        "want": "definir los valores de cada eje (compartido/privado, adulto/estudiante/niño)",
+        "so": "todos los tours hablen del mismo vocabulario",
+        "ac": ["código único por eje", "nombre visible en i18n", "orden configurable"]
+      },
+      "pricing.tour_tariffs": {
+        "as": "quien pone los precios de venta",
+        "want": "fijar el precio base por pasajero del tour y en qué moneda está todo su tarifario",
+        "so": "el vendedor no se invente un precio a la hora de cotizar",
+        "ac": ["1 tarifario por tour", "precio por pax >= 0", "la moneda la heredan extras y tramos"]
+      },
+      "pricing.tour_attribute_lines": {
+        "as": "quien configura el tarifario",
+        "want": "decir por qué ejes varía este tour y si generan variante o son solo un dato",
+        "so": "un full day no pregunte por acomodación y el punto de recojo no cree una variante nueva",
+        "ac": ["modos Dynamic/Always/Never", "un eje no se repite en el mismo tour", "archivar no borra lo vendido"]
+      },
+      "pricing.tour_attribute_values": {
+        "as": "quien pone los precios de venta",
+        "want": "habilitar qué valores aplican a este tour y cuánto suma o resta cada uno por pasajero",
+        "so": "cotizar 'estudiante' cobre menos sin cargar una tarifa entera aparte",
+        "ac": ["admite extras negativos", "el valor tiene que ser del mismo eje que la línea", "no se repite en la línea"]
+      },
+      "pricing.tour_variants": {
+        "as": "el sistema al vender",
+        "want": "materializar la combinación exacta que se compró, sólo cuando se compra",
+        "so": "la tabla guarde lo que el negocio vendió y no el producto cartesiano de todos los ejes",
+        "ac": ["firma única por tour", "nace al vender (Dynamic) o a mano para configurarle tramos", "un valor por eje"]
+      },
+      "pricing.tour_variant_values": {
+        "as": "el sistema",
+        "want": "saber qué valores componen cada variante",
+        "so": "poder reconstruir y mostrar la combinación",
+        "ac": ["único (variante, eje)", "no se borra un valor que una variante esté usando"]
+      },
+      "sales.booking_item_values": {
+        "as": "el asesor que toma la reserva",
+        "want": "anotar la dieta y el punto de recojo de la línea sin que eso genere una tarifa nueva",
+        "so": "el tarifario no se multiplique por opciones que no cambian el precio",
+        "ac": ["solo valores de ejes marcados Never", "una opción por eje", "etiqueta congelada como la de la variante"]
+      },
+      "pricing.variant_price_tiers": {
+        "as": "quien pone los precios de venta",
+        "want": "cobrar distinto por pasajero según el tamaño del grupo (2-3 pax vs 7-12)",
+        "so": "el privado para dos no salga al mismo precio por cabeza que uno para ocho",
+        "ac": ["rango de pax válido", "no se permiten tramos solapados", "si no hay tramo, manda base + extras"]
+      },
+      "suppliers.supplier_services": {
+        "as": "quien compra a los proveedores",
+        "want": "anotar cuánto nos cobra cada uno por un servicio (y en qué moneda)",
+        "so": "saber de antemano cuánto nos sale esa pieza",
+        "ac": ["PK supplier+service", "net_cost>=0", "currency_id FK catalog.currencies Restrict"]
+      },
+      "catalog.tour_services": {
+        "as": "quien arma el catálogo",
+        "want": "marcar qué va incluido y qué no en el tour",
+        "so": "el cliente vea inclusiones/exclusiones sin mezclarlo con tarifas",
+        "ac": ["is_included true/false", "PK tour+service"]
+      },
+      "catalog.tour_recommendations": {
+        "as": "quien arma el catálogo",
+        "want": "colgarle tips a un tour concreto",
+        "so": "el pasajero reciba los de ese producto, no una lista genérica",
+        "ac": ["PK tour+recommendation"]
+      },
+      "catalog.tour_category_links": {
+        "as": "quien arma el catálogo",
+        "want": "asignarle una o varias categorías a un tour concreto",
+        "so": "ese tour aparezca al filtrar por tipo de producto",
+        "ac": ["PK tour+tour_category", "sin created_at/updated_at: el vínculo es el dato"]
+      },
+      "catalog.tour_destination_links": {
+        "as": "quien arma el catálogo",
+        "want": "asignarle uno o varios destinos a un tour concreto",
+        "so": "ese tour aparezca al filtrar por lugar",
+        "ac": ["PK tour+destination", "sin created_at/updated_at: el vínculo es el dato"]
+      },
+      "catalog.tour_tag_links": {
+        "as": "quien arma el tour",
+        "want": "ponerle tags sueltos a un tour concreto, creando uno nuevo al vuelo si hace falta",
+        "so": "clasificarlo con casos que no entran en categoría ni destino",
+        "ac": ["PK tour+tag", "sin created_at/updated_at: el vínculo es el dato"]
+      },
+      "pricing.tour_add_ons": {
+        "as": "quien pone los precios de venta",
+        "want": "cargar extras (simple, Vistadome, etc.) con su monto y moneda",
+        "so": "la cotización sume opcionales sin tocar la tarifa base",
+        "ac": ["CRUD por tour", "code interno", "currency_id FK catalog.currencies Restrict", "nombre visible en i18n.entity_translations", "se vende como línea aparte, no es un eje de variante"]
+      },
+      "suppliers.itinerary_costs": {
+        "as": "quien arma costos de producto",
+        "want": "una receta por día: este servicio, este proveedor, per person o group",
+        "so": "al confirmar la venta se copie a lo que ops realmente compra",
+        "ac": ["CRUD por itinerary", "cost_amount>=0", "currency_id FK catalog.currencies Restrict", "espera itineraries+suppliers+services"]
+      },
+      "catalog.tour_images": {
+        "as": "quien carga el catálogo",
+        "want": "subir fotos, decir cuál es portada y en qué orden van",
+        "so": "el admin (y después la web) no muestre el tour pelado",
+        "ac": ["upload + url", "una portada", "sort_order", "alt_text"]
+      },
+      "sales.customers": {
+        "as": "vendedor",
+        "want": "rol 1:1 sobre Person (natural o jurídica) + idioma de cotización",
+        "so": "la misma ficha de people sirve de cliente, proveedor o asesor sin duplicar identidad",
+        "ac": ["CRUD find-or-create Person", "language_id Restrict", "409 si ya es customer", "sin cobros"]
+      },
+      "sales.sellers": {
+        "as": "quien arma el equipo comercial",
+        "want": "asesor = NaturalPerson 1:1 + account_id opcional unique (sin FK EF a Auth)",
+        "so": "atribuir cotizaciones a un usuario del panel cuando exista cuenta",
+        "ac": ["CRUD solo natural", "person_id unique", "account_id unique nullable sin FK", "LinkToPerson si la cuenta no tenía persona"]
+      },
+      /* Historia operations.tour_departures eliminada en chore/remove-salidas (nov 2026):
+         sin salidas ni manifiesto en API ni admin. */
+      "sales.bookings": {
+        "as": "vendedor",
+        "want": "abrir la cotización con tour, cliente, quién vende, idioma, fecha de viaje, moneda y el TC de ese día",
+        "so": "el trato tenga código y pase de cotización a confirmada o cancelada sin perder eso",
+        "ac": ["alta cotización", "snapshot main_currency + exchange_rate_used", "no borrar tour con ventas"]
+      },
+      "sales.booking_items": {
+        "as": "vendedor",
+        "want": "las líneas de la venta (tarifa y/o extra) con la descripción de ese momento, cantidad y subtotal",
+        "so": "si mañana cambia el catálogo, el papel que ya le dimos al cliente no se reescriba",
+        "ac": ["qty>0", "subtotal consistente", "FK rate/supplement opcionales"]
+      },
+      "billing.payment_holders": {
+        "as": "vendedor o caja",
+        "want": "partir el pago entre varias familias o titulares",
+        "so": "cada uno abone lo suyo y no se mezcle todo en un solo nombre",
+        "ac": ["CRUD por booking", "nombre del titular"]
+      },
+      "billing.payments": {
+        "as": "caja",
+        "want": "anotar cada abono (cuánto, moneda, cómo pagó, voucher, si ya está aprobado)",
+        "so": "saber cuánto falta y no pelearnos con Excel",
+        "ac": ["amount>0", "CARD/TRANSFER/CASH", "receipt_url opcional"]
+      },
+      "passengers.passengers": {
+        "as": "Raúl en reservas",
+        "want": "la ficha de cada viajero (adulto/niño, documento, dieta, emergencia) colgando de quien paga",
+        "so": "sacar trenes y entradas sin meterme en los montos",
+        "ac": ["CRUD", "tipos Adult/Child/Student/Infant", "sin payments"]
+      },
+      "passengers.passenger_documents": {
+        "as": "quien arma las reservas",
+        "want": "adjuntar el pasaporte o DNI escaneado",
+        "so": "ops se lo mande al proveedor sin estar chasing PDFs por WhatsApp",
+        "ac": ["alta documento + url", "FK passenger"]
+      },
+      /* Historia operations.passenger_departures eliminada en chore/remove-salidas (nov 2026):
+         sin manifiesto. */
+      "operations.booking_services": {
+        "as": "quien compra en campo",
+        "want": "una fila de verdad por cosa a comprar (estado, lo que pensábamos gastar vs lo que salió, localizador, hasta cuándo hay que pedirla)",
+        "so": "comparar la receta del producto con lo que realmente le pagamos al proveedor",
+        "ac": ["se clona desde itinerary_costs al confirmar", "ciclo de estados", "confirmation_code"]
+      },
+      "operations.incidents": {
+        "as": "jefe de ops",
+        "want": "anotar lo que se rompe en ruta (qué fue, cuánto costó de más, quién lo ve, si ya se cerró)",
+        "so": "quede constancia y el sobrecosto de la agencia no se pierda en el chat",
+        "ac": ["CRUD", "OPEN→CLOSED", "recortar si S4 se atrasa"]
+      },
+      "correspondence.mailbox_accounts": {
+        "as": "asesor de ventas",
+        "want": "conectar mi propio Gmail con una contraseña de aplicación desde mi perfil",
+        "so": "escribirle al cliente desde mi correo de siempre sin salir del panel",
+        "ac": ["1 buzón por cuenta", "contraseña cifrada, nunca en texto plano", "prueba de conexión antes de guardar", "estados Active/Invalid/Disabled", "permiso Mailbox:ManageOwn"]
+      },
+      "correspondence.email_threads": {
+        "as": "asesor que atiende a varios clientes a la vez",
+        "want": "ver mis correos agrupados por conversación y saber cuáles no leí",
+        "so": "retomar cada hilo sin perderme entre correos sueltos",
+        "ac": ["agrupa por cadena de respuesta (Message-ID/In-Reply-To/References), no por contacto", "un asunto nuevo del mismo contacto abre hilo nuevo", "cliente resuelto por correo contra people.contact_emails (opcional)", "contador de no leídos"]
+      },
+      "correspondence.email_messages": {
+        "as": "asesor",
+        "want": "escribir y recibir correos reales del cliente dentro del hilo",
+        "so": "toda la conversación quede registrada en el sistema y no solo en mi bandeja",
+        "ac": ["salientes por el outbox genérico (Queued→Sent/Failed)", "entrantes por IMAP IDLE, sin polling", "idempotente por Message-ID dentro del buzón", "se recorta la cola citada del correo anterior"]
+      },
+      "correspondence.email_attachments": {
+        "as": "asesor",
+        "want": "ver los archivos que el cliente manda adjuntos",
+        "so": "bajar el voucher o el pasaporte sin ir a abrir Gmail",
+        "ac": ["solo metadata en BD; el archivo va a Storage/R2", "si falla la subida el correo igual se guarda"]
+      }
+    }
+      ;
+    function storyOf(c) { return STORIES[c.code + '.' + c.name] || null; }
+    function storyHtml(c) { const s = storyOf(c); if (!s) return ''; return `<div class="us"><b>Como</b> ${s.as} <b>quiero</b> ${s.want} <b>para</b> ${s.so}.</div><ul class="us-ac">${(s.ac || []).map(a => '<li>' + a + '</li>').join('')}</ul>`; }
+    const allCourses = {};
+    levels.forEach(s => s.courses.forEach(c => { c.sem = s.n; allCourses[c.id] = c; }));
+
+    const postMap = {};
+    Object.values(allCourses).forEach(c => c.pre.forEach(p => {
+      postMap[p] = postMap[p] || [];
+      postMap[p].push(c.id);
+    }));
+
+    const board = document.getElementById('board');
+    const linksSvg = document.getElementById('links');
+    const detail = document.getElementById('detail');
+    let selectedId = null;
+    let activeFilter = 'all';
+
+    function areaClass(a) { return a.toLowerCase(); }
+
+    function updateTeamStats() {
+      const all = Object.values(allCourses);
+      const rogerCount = all.filter(c => c.done && c.doneBy === 'Roger').length;
+      const gonzaloCount = all.filter(c => c.done && c.doneBy === 'Gonzalo').length;
+      const raulCount = all.filter(c => c.done && c.doneBy === 'Raul').length;
+      const pendingCount = all.filter(c => !c.done).length;
+
+      document.getElementById('statRoger').textContent = rogerCount;
+      document.getElementById('statGonzalo').textContent = gonzaloCount;
+      document.getElementById('statRaul').textContent = raulCount;
+      document.getElementById('statPending').textContent = pendingCount;
+
+      document.getElementById('chipCountRoger').textContent = rogerCount;
+      document.getElementById('chipCountGonzalo').textContent = gonzaloCount;
+      document.getElementById('chipCountRaul').textContent = raulCount;
+      document.getElementById('chipCountPending').textContent = pendingCount;
+
+      const rogerOwn = all.filter(c => c.owner === 'Roger');
+      const gonzaloOwn = all.filter(c => c.owner === 'Gonzalo');
+      const raulOwn = all.filter(c => c.owner === 'Raul');
+      const rogerDone = rogerOwn.filter(c => c.done).length;
+      const gonzaloDone = gonzaloOwn.filter(c => c.done).length;
+      const raulDone = raulOwn.filter(c => c.done).length;
+      const totalDone = all.filter(c => c.done).length;
+
+      document.getElementById('planDone').textContent = totalDone;
+      const planTotal = document.getElementById('planTotal');
+      if (planTotal) planTotal.textContent = all.length;
+      document.getElementById('planRogerDone').textContent = rogerDone;
+      document.getElementById('planGonzaloDone').textContent = gonzaloDone;
+      document.getElementById('planRaulDone').textContent = raulDone;
+      document.getElementById('planRogerOwn').textContent = rogerOwn.length;
+      document.getElementById('planGonzaloOwn').textContent = gonzaloOwn.length;
+      document.getElementById('planRaulOwn').textContent = raulOwn.length;
+      document.getElementById('barGlobal').style.width = (totalDone / all.length * 100) + '%';
+      document.getElementById('barRoger').style.width = (rogerDone / rogerOwn.length * 100) + '%';
+      document.getElementById('barGonzalo').style.width = (gonzaloDone / Math.max(gonzaloOwn.length, 1) * 100) + '%';
+      document.getElementById('barRaul').style.width = (raulDone / Math.max(raulOwn.length, 1) * 100) + '%';
+    }
+
+    // Búsqueda recursiva de todo el árbol hacia atrás
+    function getAllAncestors(startId) {
+      const visited = new Set();
+      const edges = [];
+      const edgeKeys = new Set();
+
+      function dfs(currId) {
+        const c = allCourses[currId];
+        if (!c || !c.pre) return;
+        for (const p of c.pre) {
+          const key = `${p}->${currId}`;
+          if (!edgeKeys.has(key)) {
+            edgeKeys.add(key);
+            edges.push({ from: p, to: currId });
+          }
+          if (!visited.has(p)) {
+            visited.add(p);
+            dfs(p);
+          }
+        }
+      }
+
+      dfs(startId);
+      return {
+        nodes: Array.from(visited),
+        edges: edges
+      };
+    }
+
+    // Búsqueda recursiva de todo el árbol hacia adelante
+    function getAllDescendants(startId) {
+      const visited = new Set();
+      const edges = [];
+      const edgeKeys = new Set();
+
+      function dfs(currId) {
+        const posts = postMap[currId] || [];
+        for (const p of posts) {
+          const key = `${currId}->${p}`;
+          if (!edgeKeys.has(key)) {
+            edgeKeys.add(key);
+            edges.push({ from: currId, to: p });
+          }
+          if (!visited.has(p)) {
+            visited.add(p);
+            dfs(p);
+          }
+        }
+      }
+
+      dfs(startId);
+      return {
+        nodes: Array.from(visited),
+        edges: edges
+      };
+    }
+
+    function getDevClass(c) {
+      if (c.done && c.doneBy) return `is-done-${c.doneBy.toLowerCase()}`;
+      if (c.inProcess) return 'is-process';
+      return '';
+    }
+
+    function getBadgeHtml(c) {
+      const ownerKey = (c.owner || 'pending').toLowerCase();
+      const sprintLabel = typeof c.sprint === 'number' ? `<span class="sprint-mini">S${c.sprint}</span>` : '';
+      if (c.done && c.doneBy) {
+        const devKey = c.doneBy.toLowerCase();
+        return `<span class="done-badge badge-${devKey}">✓ ${c.doneBy}</span>${sprintLabel}`;
+      }
+      if (c.inProcess) {
+        const label = c.owner === 'Raul' ? 'Raúl' : (c.owner || '—');
+        return `<span class="done-badge badge-process">⏳ en proceso · ${label}</span>${sprintLabel}`;
+      }
+      const label = c.owner === 'Raul' ? 'Raúl' : (c.owner || '—');
+      return `<span class="owner-pending ${ownerKey}">${label}</span>${sprintLabel}`;
+    }
+
+    // Render columnas y tarjetas
+    levels.forEach(s => {
+      const col = document.createElement('div');
+      col.className = 'col';
+      col.innerHTML = `<div class="colhead"><button type="button" class="col-toggle" aria-expanded="true" aria-label="Minimizar ${s.name}"><span class="chev">▾</span><span class="name">${s.name}</span></button><span class="cred">${s.tables} tablas</span></div>`;
+      const body = document.createElement('div');
+      body.className = 'col-body';
+      col.querySelector('.col-toggle').addEventListener('click', () => {
+        const toggleBtn = col.querySelector('.col-toggle');
+        const collapsed = col.classList.toggle('collapsed');
+        toggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        toggleBtn.setAttribute('aria-label', `${collapsed ? 'Expandir' : 'Minimizar'} ${s.name}`);
+        updateBoardMinWidth();
+        redrawCurrentSelection();
+      });
+      s.courses.forEach(c => {
+        const card = document.createElement('div');
+        card.className = `card ${areaClass(c.area)} ${getDevClass(c)}`;
+        card.id = `card-${c.id}`;
+        card.dataset.id = c.id;
+        card.dataset.area = c.area;
+        card.dataset.done = c.done ? 'true' : 'false';
+        card.dataset.process = c.inProcess ? 'true' : 'false';
+        card.dataset.dev = c.doneBy ? c.doneBy.toLowerCase() : 'pending';
+        card.dataset.owner = (c.owner || '').toLowerCase();
+        card.dataset.sprint = typeof c.sprint === 'number' ? String(c.sprint) : '';
+        const fkCount = c.pre.length;
+
+        card.innerHTML = `
+      <div class="card-top">
+        <span class="card-id">#${c.id}</span>
+        ${getBadgeHtml(c)}
+      </div>
+      <div class="name">${c.name}</div>
+      <div class="meta">
+        <span class="area-tag">${c.area}</span>
+        <span>${fkCount > 0 ? fkCount + ' FK' + (fkCount > 1 ? 's' : '') : 'Root'}</span>
+      </div>
+    `;
+        card.addEventListener('click', () => selectCourse(c.id));
+        body.appendChild(card);
+      });
+      col.appendChild(body);
+      board.appendChild(col);
+    });
+    board.appendChild(linksSvg);
+    updateBoardMinWidth();
+    updateTeamStats();
+
+    /**
+     * Ancho mínimo real del tablero: suma de cada columna (34px si está
+     * minimizada, 190px — el min-width de .col — si no) más los gaps entre
+     * ellas. Sin esto el scroll horizontal quedaba fijo en 1320px aunque se
+     * minimizaran niveles, porque #board tenía ese min-width hardcodeado.
+     */
+    function updateBoardMinWidth() {
+      const cols = Array.from(board.querySelectorAll('.col'));
+      if (cols.length === 0) return;
+      const gap = parseFloat(getComputedStyle(board).columnGap) || 0;
+      const width = cols.reduce(
+        (sum, col) => sum + (col.classList.contains('collapsed') ? 34 : 190),
+        0
+      ) + gap * (cols.length - 1);
+      board.style.minWidth = `${width}px`;
+    }
+
+    function clearSelection() {
+      document.querySelectorAll('.card').forEach(el => {
+        el.classList.remove('selected', 'pre', 'post', 'dim');
+      });
+      linksSvg.querySelectorAll('path:not(defs path)').forEach(p => p.remove());
+    }
+
+    function redrawCurrentSelection() {
+      if (selectedId !== null) {
+        const id = selectedId;
+        selectedId = null;
+        selectCourse(id);
+      }
+    }
+
+    function selectCourse(id) {
+      if (selectedId === id) {
+        selectedId = null;
+        clearSelection();
+        applyFilter();
+        detail.innerHTML = 'Haz clic en una tabla para ver su <b>árbol genealógico completo</b>: linaje previo <span class="tagpre">(rojo, toda la cadena hacia atrás)</span> y cadena de impacto <span class="tagpost">(verde, toda la cadena hacia adelante)</span>.';
+        return;
+      }
+      selectedId = id;
+      clearSelection();
+      const c = allCourses[id];
+
+      const ancestors = getAllAncestors(id);
+      const descendants = getAllDescendants(id);
+
+      // Atenuar fuera del árbol
+      document.querySelectorAll('.card').forEach(el => el.classList.add('dim'));
+
+      // Resaltar seleccionado
+      const selEl = document.getElementById(`card-${id}`);
+      selEl.classList.remove('dim');
+      selEl.classList.add('selected');
+
+      // Ancestros y enlaces
+      ancestors.nodes.forEach(p => {
+        const el = document.getElementById(`card-${p}`);
+        if (el) {
+          el.classList.remove('dim');
+          el.classList.add('pre');
+        }
+      });
+      ancestors.edges.forEach(edge => {
+        drawLink(edge.from, edge.to, 'pre');
+      });
+
+      // Descendientes y enlaces
+      descendants.nodes.forEach(p => {
+        const el = document.getElementById(`card-${p}`);
+        if (el) {
+          el.classList.remove('dim');
+          el.classList.add('post');
+        }
+      });
+      descendants.edges.forEach(edge => {
+        drawLink(edge.from, edge.to, 'post');
+      });
+
+      const ancestorNames = ancestors.nodes.length
+        ? ancestors.nodes.sort((a, b) => allCourses[a].sem - allCourses[b].sem).map(p => allCourses[p].name).join(' → ')
+        : 'Ninguno (Tabla raíz)';
+      const descendantNames = descendants.nodes.length
+        ? descendants.nodes.sort((a, b) => allCourses[a].sem - allCourses[b].sem).map(p => allCourses[p].name).join(' → ')
+        : 'Ninguna (Tabla final)';
+
+      const ownerLabel = c.owner === 'Raul' ? 'Raúl' : (c.owner || '—');
+      const devInfo = c.done
+        ? ` &nbsp;<span style="color:#1b5e20; background:#e8f5e9; padding:2px 8px; border-radius:3px; font-weight:700; font-size:11px;">✓ COMPLETADA POR ${c.doneBy.toUpperCase()}</span>`
+        : (c.inProcess
+          ? ` &nbsp;<span style="color:#92400e; background:#fffbeb; padding:2px 8px; border-radius:3px; font-weight:700; font-size:11px;">⏳ EN PROCESO · ${ownerLabel} · S${c.sprint}</span>`
+          : ` &nbsp;<span style="color:#6b6a63; background:#f0ece1; padding:2px 8px; border-radius:3px; font-weight:600; font-size:11px;">⏳ PENDIENTE · ${ownerLabel} · S${c.sprint}</span>`);
+
+      detail.innerHTML = `
+    <b>[${c.area}] ${c.name}</b> (Nivel ${c.sem})${devInfo}<br>
+    <span class="tagpre">Linaje previo completo (${ancestors.nodes.length}):</span> ${ancestorNames}<br>
+    <span class="tagpost">Cadena de impacto total (${descendants.nodes.length}):</span> ${descendantNames}<br>
+    ${storyHtml(c)}
+  `;
+    }
+
+    function drawLink(fromId, toId, kind) {
+      const a = document.getElementById(`card-${fromId}`);
+      const b = document.getElementById(`card-${toId}`);
+      // offsetParent es null si la card (o su columna) está con display:none —
+      // pasa cuando el nivel de origen o destino está minimizado.
+      if (!a || !b || a.offsetParent === null || b.offsetParent === null) return;
+
+      const boardRect = board.getBoundingClientRect();
+      const ar = a.getBoundingClientRect();
+      const br = b.getBoundingClientRect();
+
+      const x1 = ar.right - boardRect.left;
+      const y1 = ar.top + ar.height / 2 - boardRect.top;
+      const x2 = br.left - boardRect.left;
+      const y2 = br.top + br.height / 2 - boardRect.top;
+
+      const mx = (x1 + x2) / 2;
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`);
+      path.setAttribute('class', kind === 'pre' ? 'path-pre' : 'path-post');
+      path.setAttribute('marker-end', kind === 'pre' ? 'url(#arrow-pre)' : 'url(#arrow-post)');
+      linksSvg.appendChild(path);
+    }
+
+    function applyFilter() {
+      document.querySelectorAll('.card').forEach(el => {
+        if (activeFilter === 'all') {
+          el.classList.remove('dim');
+        } else if (activeFilter === 'dev-roger') {
+          el.classList.toggle('dim', el.dataset.owner !== 'roger');
+        } else if (activeFilter === 'dev-gonzalo') {
+          el.classList.toggle('dim', el.dataset.owner !== 'gonzalo');
+        } else if (activeFilter === 'dev-raul') {
+          el.classList.toggle('dim', el.dataset.owner !== 'raul');
+        } else if (activeFilter === 'dev-pending') {
+          el.classList.toggle('dim', el.dataset.done !== 'false');
+        } else if (activeFilter === 'dev-process') {
+          el.classList.toggle('dim', el.dataset.process !== 'true');
+        } else if (activeFilter.startsWith('sprint-')) {
+          el.classList.toggle('dim', el.dataset.sprint !== activeFilter.slice('sprint-'.length));
+        } else {
+          el.classList.toggle('dim', el.dataset.area !== activeFilter);
+        }
+      });
+    }
+
+    document.querySelectorAll('.chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        selectedId = null;
+        linksSvg.querySelectorAll('path:not(defs path)').forEach(p => p.remove());
+        document.querySelectorAll('.card').forEach(el => el.classList.remove('selected', 'pre', 'post'));
+        document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        activeFilter = chip.dataset.filter;
+        applyFilter();
+        detail.innerHTML = 'Haz clic en una tabla para ver su <b>árbol genealógico completo</b>: linaje previo <span class="tagpre">(rojo, toda la cadena hacia atrás)</span> y cadena de impacto <span class="tagpost">(verde, toda la cadena hacia adelante)</span>.';
+      });
+    });
+
+    window.addEventListener('resize', redrawCurrentSelection);
+
+    const SCHEMA_ORDER = ['auth', 'people', 'catalog', 'i18n', 'identity_lookup', 'pricing', 'suppliers', 'sales', 'billing', 'passengers', 'operations', 'correspondence'];
+    const NOW_SPRINT = 6;
+    const SPRINT_META = {
+      0: {
+        dates: '10–20 ago', tag: 'hecho', extras: [
+          { schema: 'auth', owner: 'Roger', note: 'Arquitectura API + admin (launcher, permisos, husky).' }
+        ]
+      },
+      1: {
+        dates: '20–26 ago', tag: 'hecho', extras: [
+          { schema: 'people', owner: 'Roger', note: 'Directorio TPT + contactos 1:N. Supplier = rol 1:1 sobre Person.' },
+          { schema: 'identity_lookup', owner: 'Roger', note: 'Lib IdentityLookup (DNI/RUC + cache). Admin proveedores con lupa.' },
+          { schema: 'pricing', owner: 'Roger', note: 'Arranque de contrato de rates (tabla rates entra en S2).' },
+          { schema: 'catalog', owner: 'Gonzalo', note: 'languages, services, recommendations, tours: API hecha. Admin mínimo de cada tabla L1.' },
+          { schema: 'i18n', owner: 'Gonzalo', note: 'No estaba planificado. Reemplaza las 5 tablas *_translations por una sola polimórfica; agregar un catálogo traducible o un idioma deja de necesitar migración. Incluye el panel de traducciones del admin, adelantado desde S4.' }
+        ]
+      },
+      2: {
+        dates: '27 ago – 2 sep', tag: 'hecho', extras: [
+          { schema: 'i18n', owner: 'Gonzalo', note: 'entity_translations API + admin hechos.' },
+          { schema: 'catalog', owner: 'Gonzalo', note: 'itineraries, tour_services y tour_recommendations hechos (API + admin).' },
+          { schema: 'pricing', owner: 'Roger', note: 'rate_supplements hecho (API + admin en ficha tour). La matriz plana rates se reemplazó en S4 por el modelo de variantes.' },
+          { schema: 'suppliers', owner: 'Roger', note: 'supplier_services hecho (API + admin en ficha proveedor). Moneda = currency_id. itinerary_costs hecho en S3.' },
+          { schema: 'sales', owner: 'Roger', note: 'customers + sellers hechos (API + admin; roles 1:1 sobre People). bookings hecho en S4.' }
+        ]
+      },
+      3: {
+        dates: '3–9 sep', tag: 'hecho', extras: [
+          { schema: 'catalog', owner: 'Gonzalo', note: 'Admin fichas de servicio y recomendación. Upload de imágenes, CRUD itinerarios, permisos Catalog en launcher.' }
+        ]
+      },
+      4: {
+        dates: '10–16 sep', tag: 'hecho', extras: [
+          { schema: 'catalog', owner: 'Gonzalo', note: 'Sin tablas nuevas: pickers y seeders Catalog hechos. Contratos hacia reservas (sin montos). Admin i18n hecho en S1.' },
+          { schema: 'sales', owner: 'Roger', note: 'bookings + booking_items hechos (API + admin: código autogenerado, snapshot de moneda/TC, líneas con conversión, estados Cotización/Confirmada/Cancelada). Seed de catálogo de muestra con reservas de ejemplo. payment_holders + payments hechos.' },
+          { schema: 'pricing', owner: 'Roger', note: 'Replanteo de fondo, no estaba planificado: la matriz plana rates se reemplazó por un modelo de variantes tipo Odoo (ejes globales, qué ejes usa cada tour, valores con extra por pax que admite negativos, la combinación concreta y tramos por volumen). Los precios siguen siendo POR PASAJERO. La variante se materializa recién al vender, no al cotizar, para no llenar la tabla de combinaciones que nadie compró. rate_supplements se renombró a tour_add_ons: son líneas de venta aparte, no ejes. booking_items pasa a apuntar a la variante y congela la etiqueta de la combinación.' },
+          { schema: 'correspondence', owner: 'Roger', note: 'No estaba planificado. Servidor de correos hecho: el asesor conecta su propio Gmail (contraseña de aplicación cifrada) y conversa por correo real con el cliente desde el panel. Salida por el outbox genérico; entrada por IMAP IDLE, es decir Gmail avisa y nosotros no consultamos en bucle. Hilos por cadena de respuesta real (Message-ID/In-Reply-To/References), como Gmail. Incluye bandeja en el admin, aviso en vivo por SignalR y notificación en la campanita. De paso quedaron persistidas en Postgres las llaves de Data Protection, sin las cuales las contraseñas guardadas se vuelven ilegibles tras un redeploy.' }
+        ]
+      },
+      5: {
+        dates: '17–23 sep', tag: 'hecho · cierre 23 sep', extras: [
+          { schema: 'catalog', owner: 'Gonzalo', note: 'Bugs, seeders, launcher Tours/Servicios/Idiomas hechos.' },
+          { schema: 'catalog', owner: 'Roger', note: 'No estaba planificado. Clasificación de tours hecha: tour_categories, destinations y tags + sus 3 tablas de enlace M:N con tours. CRUD de los 3 catálogos en /classification (admin), asignación desde un único formulario en la ficha del tour.' },
+          { schema: 'operations', owner: 'Roger', note: 'passenger_departures, booking_services, passenger_documents e incidents hechos. Sin recorte. Cierre 23 sep.' }
+        ]
+      },
+      6: {
+        dates: '24–30 sep', tag: 'en proceso · S7 ClickUp', extras: [
+          { schema: 'sales', owner: 'Roger', note: 'Refactorización de cotizaciones (bookings): Roger + Raúl, los dos solos, del inicio del sprint hasta fin de mes. Alcance, auditoría del modelo actual, diseño, refactor API/admin y QA. Lista S7 en ClickUp.' },
+          { schema: 'operations', owner: 'Gonzalo', note: 'Mismo tiempo que bookings: investigar y mejorar la operatividad interna, es decir todo lo que desencadena que una reserva se haga (cuentas por pagar a proveedores, confirmación de servicios, etc.). El límite lo define Gonzalo.' }
+        ]
+      },
+      7: {
+        dates: 'nov 2026', tag: 'baja de Salidas (chore/remove-salidas)', extras: [
+          { schema: 'operations', owner: 'Roger', note: 'Eliminadas tour_departures y passenger_departures (migración RemoveTourDepartures): sin salidas ni manifiesto en API ni admin. booking_services.DepartureId e incidents.DepartureId quedan NULL sin FK; CreateIncident rechaza DepartureId con 400.' }
+        ]
+      }
+    };
+
+    function ownerLabel(owner) {
+      return owner === 'Raul' ? 'Raúl' : owner;
+    }
+
+    function renderSprintPlan() {
+      const body = document.getElementById('sprintSchemaBody');
+      if (!body) return;
+      const all = Object.values(allCourses);
+      const groups = [];
+
+      for (let s = 0; s <= 6; s++) {
+        const tables = all.filter(c => c.sprint === s);
+        const keys = [];
+        tables.forEach(c => {
+          const key = s + '|' + c.code + '|' + c.owner;
+          if (!keys.includes(key)) keys.push(key);
+        });
+        keys.sort((a, b) => {
+          const sa = a.split('|')[1], sb = b.split('|')[1];
+          return SCHEMA_ORDER.indexOf(sa) - SCHEMA_ORDER.indexOf(sb);
+        });
+        const rows = keys.map(key => {
+          const [, schema, owner] = key.split('|');
+          const list = tables.filter(c => c.code === schema && c.owner === owner)
+            .sort((a, b) => a.id - b.id);
+          return { sprint: s, schema, owner, list, note: null };
+        });
+        (SPRINT_META[s].extras || []).forEach(ex => {
+          const existing = rows.find(r => r.schema === ex.schema && r.owner === ex.owner);
+          if (existing) existing.note = ex.note;
+          else rows.push({ sprint: s, schema: ex.schema, owner: ex.owner, list: [], note: ex.note });
+        });
+        groups.push(rows);
+      }
+
+      let html = '';
+      groups.forEach(rows => {
+        if (!rows.length) return;
+        const s = rows[0].sprint;
+        const meta = SPRINT_META[s];
+        const cls = s <= 5 ? 'sprint-done' : (s === NOW_SPRINT ? 'sprint-now' : '');
+        const tagCls = s <= 5 ? 'done' : (s === NOW_SPRINT ? 'now' : 'later');
+        rows.forEach((row, i) => {
+          html += `<tr class="${cls}">`;
+          if (i === 0) {
+            html += `<td class="sprint-cell" rowspan="${rows.length}"><span class="sprint-tag ${tagCls}">S${s}</span></td>`;
+            html += `<td class="sprint-cell" rowspan="${rows.length}">${meta.dates}${meta.tag ? '<br><span class="muted">' + meta.tag + '</span>' : ''}</td>`;
+          }
+          const tablesHtml = row.list.length
+            ? row.list.map(c => {
+              const st = storyOf(c);
+              const us = st ? `<div class="us"><b>Como</b> ${st.as} <b>quiero</b> ${st.want} <b>para</b> ${st.so}.</div>` : '';
+              return `<div class="tbl-item"><code>${c.code}.${c.name}</code>${us}</div>`;
+            }).join('')
+            : '<span class="muted">—</span>';
+          const noteHtml = row.note ? `<span class="note">${row.note}</span>` : '';
+          html += `<td><span class="schema-pill ${row.schema}">${row.schema}</span></td>`;
+          html += `<td class="tbl-list">${tablesHtml}${noteHtml}</td>`;
+          html += `<td><span class="owner-chip ${row.owner.toLowerCase()}">${ownerLabel(row.owner)}</span></td>`;
+          html += `</tr>`;
+        });
+      });
+      body.innerHTML = html;
+      const wrap = document.getElementById('storiesBySprint');
+      if (wrap) {
+        wrap.innerHTML = [0, 1, 2, 3, 4, 5, 6].map(s => {
+          const items = all.filter(c => c.sprint === s).sort((a, b) => a.id - b.id);
+          const cards = items.map(c => {
+            const st = storyOf(c);
+            if (!st) return '';
+            return `<article class="us-card${c.done ? ' is-done' : (c.inProcess ? ' is-process' : '')}"><h4><code>${c.code}.${c.name}</code> · ${ownerLabel(c.owner)} · S${s}${c.done ? ` · ✓ ${c.doneBy}` : (c.inProcess ? ' · ⏳ en proceso' : '')}</h4>
+          <p>Como <b>${st.as}</b> quiero <b>${st.want}</b> para <b>${st.so}</b>.</p>
+          <ul>${(st.ac || []).map(a => '<li>' + a + '</li>').join('')}</ul></article>`;
+          }).join('');
+          return `<h4 class="us-sprint">Sprint ${s}</h4>${cards}`;
+        }).join('');
+      }
+    }
+
+    renderSprintPlan();
+  </script>
+</body>
+
+</html>

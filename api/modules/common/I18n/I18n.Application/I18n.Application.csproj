@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>I18n.Application</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\libs\RichContent\RichContent.csproj" />
+    <PackageReference Include="MediatR" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\I18n.Domain\I18n.Domain.csproj" />
+    <ProjectReference Include="..\..\Setup\Setup.Application\Setup.Application.csproj" />
+    <ProjectReference Include="..\..\Setup\Setup.Domain\Setup.Domain.csproj" />
+  </ItemGroup>
+</Project>

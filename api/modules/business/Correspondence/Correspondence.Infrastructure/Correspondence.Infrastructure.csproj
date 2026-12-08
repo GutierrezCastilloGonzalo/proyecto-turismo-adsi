@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Correspondence.Infrastructure</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+    <PackageReference Include="MailKit" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Correspondence.Domain\Correspondence.Domain.csproj" />
+    <ProjectReference Include="..\Correspondence.Application\Correspondence.Application.csproj" />
+    <ProjectReference Include="..\..\..\common\Setup\Setup.Application\Setup.Application.csproj" />
+    <ProjectReference Include="..\..\..\common\Setup\Setup.Infrastructure\Setup.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\common\People\People.Domain\People.Domain.csproj" />
+    <ProjectReference Include="..\..\Sales\Sales.Domain\Sales.Domain.csproj" />
+    <ProjectReference Include="..\..\..\common\Storage\Storage.Abstractions\Storage.Abstractions.csproj" />
+    <ProjectReference Include="..\..\..\..\libs\Realtime\Realtime.Abstractions\Realtime.Abstractions.csproj" />
+    <ProjectReference Include="..\..\..\..\libs\Messaging\Messaging.Abstractions\Messaging.Abstractions.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Suppliers.Domain</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\common\Setup\Setup.Domain\Setup.Domain.csproj" />
+    <ProjectReference Include="..\..\..\common\Auth\Auth.Domain\Auth.Domain.csproj" />
+    <ProjectReference Include="..\..\..\common\People\People.Domain\People.Domain.csproj" />
+    <ProjectReference Include="..\..\..\business\Catalog\Catalog.Domain\Catalog.Domain.csproj" />
+  </ItemGroup>
+</Project>

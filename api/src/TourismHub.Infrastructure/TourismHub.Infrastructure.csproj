@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+    <PackageReference Include="Microsoft.AspNetCore.DataProtection.EntityFrameworkCore" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\modules\common\Auth\Auth.Infrastructure\Auth.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\modules\business\Correspondence\Correspondence.Infrastructure\Correspondence.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\modules\common\EmailDelivery\EmailDelivery.Infrastructure\EmailDelivery.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\modules\common\Notifications\Notifications.Infrastructure\Notifications.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\modules\common\People\People.Infrastructure\People.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\modules\common\People\People.Application\People.Application.csproj" />
+    <ProjectReference Include="..\..\modules\business\Catalog\Catalog.Infrastructure\Catalog.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\modules\business\Suppliers\Suppliers.Infrastructure\Suppliers.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\modules\business\Pricing\Pricing.Domain\Pricing.Domain.csproj" />
+    <ProjectReference Include="..\..\modules\business\Pricing\Pricing.Application\Pricing.Application.csproj" />
+    <ProjectReference Include="..\..\modules\business\Pricing\Pricing.Infrastructure\Pricing.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\modules\business\Sales\Sales.Infrastructure\Sales.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\modules\business\Billing\Billing.Application\Billing.Application.csproj" />
+    <ProjectReference Include="..\..\modules\business\Billing\Billing.Infrastructure\Billing.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\modules\business\Purchases\Purchases.Application\Purchases.Application.csproj" />
+    <ProjectReference Include="..\..\modules\business\Purchases\Purchases.Infrastructure\Purchases.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\modules\business\Passengers\Passengers.Application\Passengers.Application.csproj" />
+    <ProjectReference Include="..\..\modules\business\Passengers\Passengers.Infrastructure\Passengers.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\modules\business\Operations\Operations.Domain\Operations.Domain.csproj" />
+    <ProjectReference Include="..\..\modules\business\Operations\Operations.Application\Operations.Application.csproj" />
+    <ProjectReference Include="..\..\modules\business\Operations\Operations.Infrastructure\Operations.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\modules\business\Pricing\Pricing.Infrastructure\Pricing.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\modules\business\Sales\Sales.Application\Sales.Application.csproj" />
+    <ProjectReference Include="..\..\modules\business\Assistant\Assistant.Application\Assistant.Application.csproj" />
+    <ProjectReference Include="..\..\modules\business\Assistant\Assistant.Infrastructure\Assistant.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\modules\common\I18n\I18n.Application\I18n.Application.csproj" />
+    <ProjectReference Include="..\..\modules\common\I18n\I18n.Infrastructure\I18n.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\libs\IdentityLookup\IdentityLookup.Application\IdentityLookup.Application.csproj" />
+    <ProjectReference Include="..\..\libs\IdentityLookup\IdentityLookup.Infrastructure\IdentityLookup.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\modules\common\Setup\Setup.Infrastructure\Setup.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\libs\Email\Email.Infrastructure\Email.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\libs\Messaging\Messaging.Infrastructure\Messaging.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\libs\Realtime\Realtime.Infrastructure\Realtime.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\modules\common\Storage\Storage.Application\Storage.Application.csproj" />
+    <ProjectReference Include="..\..\modules\common\Storage\Storage.Infrastructure\Storage.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\libs\Documents\Documents.Infrastructure\Documents.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\libs\Documents\Documents.Pdf\Documents.Pdf.csproj" />
+  </ItemGroup>
+</Project>

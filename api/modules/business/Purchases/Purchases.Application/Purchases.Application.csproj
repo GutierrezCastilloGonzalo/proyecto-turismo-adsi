@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Purchases.Application</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Purchases.Domain\Purchases.Domain.csproj" />
+    <ProjectReference Include="..\..\..\business\Sales\Sales.Domain\Sales.Domain.csproj" />
+    <ProjectReference Include="..\..\..\business\Sales\Sales.Application\Sales.Application.csproj" />
+    <ProjectReference Include="..\..\..\business\Catalog\Catalog.Domain\Catalog.Domain.csproj" />
+    <ProjectReference Include="..\..\..\common\Setup\Setup.Application\Setup.Application.csproj" />
+    <ProjectReference Include="..\..\..\common\Storage\Storage.Abstractions\Storage.Abstractions.csproj" />
+  </ItemGroup>
+</Project>

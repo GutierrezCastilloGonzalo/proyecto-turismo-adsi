@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Purchases.Infrastructure</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Purchases.Domain\Purchases.Domain.csproj" />
+    <ProjectReference Include="..\Purchases.Application\Purchases.Application.csproj" />
+    <ProjectReference Include="..\..\..\business\Sales\Sales.Domain\Sales.Domain.csproj" />
+    <ProjectReference Include="..\..\..\common\Setup\Setup.Infrastructure\Setup.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

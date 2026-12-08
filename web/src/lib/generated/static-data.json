@@ -1,0 +1,93 @@
+{
+  "FileConfigsCatalog": {
+    "configs": {
+      "Payment.Receipt": {
+        "maxSizeBytes": 5242880,
+        "acceptedMimeTypes": [
+          "image/jpeg",
+          "image/png",
+          "image/webp",
+          "application/pdf"
+        ],
+        "maxCount": null,
+        "pathSuffix": "receipt"
+      },
+      "TourImage.File": {
+        "maxSizeBytes": 5242880,
+        "acceptedMimeTypes": ["image/jpeg", "image/png", "image/webp"],
+        "maxCount": 20,
+        "pathSuffix": null
+      },
+      "PassengerDocument.File": {
+        "maxSizeBytes": 10485760,
+        "acceptedMimeTypes": [
+          "image/jpeg",
+          "image/png",
+          "image/webp",
+          "application/pdf"
+        ],
+        "maxCount": null,
+        "pathSuffix": null
+      },
+      "SupplierPayment.Receipt": {
+        "maxSizeBytes": 5242880,
+        "acceptedMimeTypes": [
+          "image/jpeg",
+          "image/png",
+          "image/webp",
+          "application/pdf"
+        ],
+        "maxCount": null,
+        "pathSuffix": "receipt"
+      }
+    }
+  },
+  "FileContentTypesCatalog": {
+    "entries": {
+      "image/jpeg": {
+        "extension": "jpg",
+        "enumName": "ImageJpeg"
+      },
+      "image/png": {
+        "extension": "png",
+        "enumName": "ImagePng"
+      },
+      "image/webp": {
+        "extension": "webp",
+        "enumName": "ImageWebp"
+      },
+      "image/gif": {
+        "extension": "gif",
+        "enumName": "ImageGif"
+      },
+      "image/svg+xml": {
+        "extension": "svg",
+        "enumName": "ImageSvg"
+      },
+      "application/pdf": {
+        "extension": "pdf",
+        "enumName": "ApplicationPdf"
+      },
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+        "extension": "xlsx",
+        "enumName": "ApplicationXlsx"
+      },
+      "application/vnd.ms-excel": {
+        "extension": "xls",
+        "enumName": "ApplicationXls"
+      },
+      "text/csv": {
+        "extension": "csv",
+        "enumName": "ApplicationCsv"
+      },
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document": {
+        "extension": "docx",
+        "enumName": "ApplicationDocx"
+      },
+      "application/msword": {
+        "extension": "doc",
+        "enumName": "ApplicationDoc"
+      }
+    }
+  }
+}

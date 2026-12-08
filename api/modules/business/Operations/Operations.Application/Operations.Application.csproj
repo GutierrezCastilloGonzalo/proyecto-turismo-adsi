@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Operations.Application</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Operations.Domain\Operations.Domain.csproj" />
+    <ProjectReference Include="..\..\Catalog\Catalog.Domain\Catalog.Domain.csproj" />
+    <ProjectReference Include="..\..\Catalog\Catalog.Application\Catalog.Application.csproj" />
+    <ProjectReference Include="..\..\Suppliers\Suppliers.Domain\Suppliers.Domain.csproj" />
+    <ProjectReference Include="..\..\..\common\Setup\Setup.Application\Setup.Application.csproj" />
+    <ProjectReference Include="..\..\..\common\I18n\I18n.Application\I18n.Application.csproj" />
+    <ProjectReference Include="..\..\..\common\I18n\I18n.Domain\I18n.Domain.csproj" />
+    <ProjectReference Include="..\..\Passengers\Passengers.Domain\Passengers.Domain.csproj" />
+    <ProjectReference Include="..\..\Sales\Sales.Domain\Sales.Domain.csproj" />
+    <ProjectReference Include="..\..\..\..\libs\Documents\Documents.Abstractions\Documents.Abstractions.csproj" />
+  </ItemGroup>
+</Project>

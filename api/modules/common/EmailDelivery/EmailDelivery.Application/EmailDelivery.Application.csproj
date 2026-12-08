@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>EmailDelivery.Application</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\EmailDelivery.Domain\EmailDelivery.Domain.csproj" />
+    <ProjectReference Include="..\..\Setup\Setup.Application\Setup.Application.csproj" />
+  </ItemGroup>
+</Project>

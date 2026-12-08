@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Sales.Application</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Http" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Sales.Domain\Sales.Domain.csproj" />
+    <ProjectReference Include="..\..\..\common\People\People.Domain\People.Domain.csproj" />
+    <ProjectReference Include="..\..\..\common\People\People.Application\People.Application.csproj" />
+    <ProjectReference Include="..\..\..\business\Catalog\Catalog.Domain\Catalog.Domain.csproj" />
+    <ProjectReference Include="..\..\..\business\Catalog\Catalog.Application\Catalog.Application.csproj" />
+    <ProjectReference Include="..\..\..\business\Pricing\Pricing.Application\Pricing.Application.csproj" />
+    <ProjectReference Include="..\..\..\business\Suppliers\Suppliers.Domain\Suppliers.Domain.csproj" />
+    <ProjectReference Include="..\..\..\..\libs\RichContent\RichContent.csproj" />
+    <ProjectReference Include="..\..\..\..\libs\Documents\Documents.Abstractions\Documents.Abstractions.csproj" />
+    <ProjectReference Include="..\..\..\common\I18n\I18n.Domain\I18n.Domain.csproj" />
+    <ProjectReference Include="..\..\..\common\I18n\I18n.Application\I18n.Application.csproj" />
+    <ProjectReference Include="..\..\..\common\Setup\Setup.Application\Setup.Application.csproj" />
+    <ProjectReference Include="..\..\..\business\Passengers\Passengers.Domain\Passengers.Domain.csproj" />
+    <ProjectReference Include="..\..\..\business\Passengers\Passengers.Application\Passengers.Application.csproj" />
+  </ItemGroup>
+</Project>

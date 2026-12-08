@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Documents.Abstractions</RootNamespace>
+    <Description>
+      Contratos de exportación de documentos. Sin dependencias de paquetes a propósito: es lo que
+      permite que la capa Application pida un documento sin conocer el motor que lo dibuja.
+    </Description>
+  </PropertyGroup>
+</Project>

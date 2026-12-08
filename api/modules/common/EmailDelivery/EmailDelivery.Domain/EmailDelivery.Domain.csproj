@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>EmailDelivery.Domain</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Setup\Setup.Domain\Setup.Domain.csproj" />
+    <ProjectReference Include="..\..\Auth\Auth.Domain\Auth.Domain.csproj" />
+  </ItemGroup>
+</Project>

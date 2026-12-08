@@ -1,0 +1,5 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+sh .husky/protect-default-branch.sh
+dotnet husky run --group pre-commit

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Assistant.Application</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="FluentValidation" />
+    <PackageReference Include="MediatR" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Options" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Assistant.Domain\Assistant.Domain.csproj" />
+    <ProjectReference Include="..\..\..\common\Setup\Setup.Application\Setup.Application.csproj" />
+    <ProjectReference Include="..\..\..\common\Auth\Auth.Domain\Auth.Domain.csproj" />
+    <ProjectReference Include="..\..\..\common\Setup\Setup.Domain\Setup.Domain.csproj" />
+    <ProjectReference Include="..\..\..\business\Billing\Billing.Application\Billing.Application.csproj" />
+    <ProjectReference Include="..\..\..\business\Catalog\Catalog.Application\Catalog.Application.csproj" />
+    <ProjectReference Include="..\..\..\business\Operations\Operations.Application\Operations.Application.csproj" />
+    <ProjectReference Include="..\..\..\business\Pricing\Pricing.Application\Pricing.Application.csproj" />
+    <ProjectReference Include="..\..\..\business\Sales\Sales.Application\Sales.Application.csproj" />
+    <ProjectReference Include="..\..\..\business\Suppliers\Suppliers.Application\Suppliers.Application.csproj" />
+  </ItemGroup>
+</Project>

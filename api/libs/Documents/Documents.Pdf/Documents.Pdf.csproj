@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Documents.Pdf</RootNamespace>
+    <Description>Salida PDF con QuestPDF: base de renderer, cabecera, pie y utilidades de tabla.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Documents.Abstractions\Documents.Abstractions.csproj" />
+    <ProjectReference Include="..\Documents.Infrastructure\Documents.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\RichContent\RichContent.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="QuestPDF" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+  </ItemGroup>
+</Project>
